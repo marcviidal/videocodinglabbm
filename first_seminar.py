@@ -3,36 +3,25 @@ import numpy as np
 
 class ColorTranslator:
     def rgb_to_yuv(rgb):
-        m = np.array([
-            [0.299000,  0.587000,  0.114000],
-            [-0.147108, -0.288804,  0.435912],
-            [0.614777, -0.514799, -0.099978]
-        ])
 
-        rgb = np.asarray(rgb, dtype=float)
+        y = 0.257 * rgb[0] + 0.504 * rgb[1] + 0.098 * rgb[2] + 16
+        u = -0.148 * rgb[0] - 0.291 * rgb[1] + 0.439 * rgb[2] + 128
+        v = 0.439 * rgb[0] - 0.368 * rgb[1] - 0.071 * rgb[2] + 128
 
         # Convert RGB to YUV
-        yuv = np.dot(m, rgb)
-
-        # Shift U and V values
-        yuv[..., 1:] += 0.5
+        yuv = np.array([y, u, v], dtype=float)
 
         return yuv
 
     def yuv_to_rgb(yuv):
-        m = np.array([
-            [1.000,  0.000,  1.140],
-            [1.000, -0.394, -0.581],
-            [1.000,  2.032,  0.000]
-        ])
+        
 
-        yuv = np.asarray(yuv, dtype=float).copy()
-
-        # Remove U and V offset
-        yuv[..., 1:] -= 0.5
+        r = 1.164 * (yuv[0] - 16) + 2.018 * (yuv[1] - 128)
+        g = 1.164 * (yuv[0] - 16) - 0.813 * (yuv[2] - 128) - 0.391 * (yuv[1] - 128)
+        b = 1.164 * (yuv[0] - 16) + 1.596 * (yuv[2] - 128)
 
         # Convert YUV to RGB
-        rgb = np.dot(m, yuv)
+        rgb = np.array([r, g, b], dtype=float)
 
         return rgb
 
