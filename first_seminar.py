@@ -15,11 +15,13 @@ class ColorTranslator:
 
     def yuv_to_rgb(yuv):
         
-
-        r = 1.164 * (yuv[0] - 16) + 2.018 * (yuv[1] - 128)
+        print("Y =", yuv[0])
+        print("U =", yuv[1])
+        print("V =", yuv[2])
+        b = 1.164 * (yuv[0] - 16) + 2.018 * (yuv[1] - 128)
         g = 1.164 * (yuv[0] - 16) - 0.813 * (yuv[2] - 128) - 0.391 * (yuv[1] - 128)
-        b = 1.164 * (yuv[0] - 16) + 1.596 * (yuv[2] - 128)
-
+        r = 1.164 * (yuv[0] - 16) + 1.596 * (yuv[2] - 128)
+        
         # Convert YUV to RGB
         rgb = np.array([r, g, b], dtype=float)
 
@@ -33,4 +35,4 @@ yuv = ColorTranslator.rgb_to_yuv(rgb)
 print("YUV:", yuv)
 
 rgb_recovered = ColorTranslator.yuv_to_rgb(yuv)
-print("Recovered RGB:", rgb_recovered)
+print("Recovered RGB:", round(rgb_recovered[0]), round(rgb_recovered[1]), round(rgb_recovered[2]))
