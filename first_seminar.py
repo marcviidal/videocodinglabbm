@@ -1,5 +1,7 @@
 
 import numpy as np
+import cv2
+from cv2 import cv
 
 class ColorTranslator:
     def rgb_to_yuv(rgb):
