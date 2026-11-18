@@ -1,7 +1,7 @@
-
 import numpy as np
 from PIL import Image
 from scipy.ndimage import gaussian_filter
+
 
 class ColorTranslator:
     def rgb_to_yuv_image(rgb):
@@ -41,16 +41,22 @@ class ColorTranslator:
 
 #rgb_recovered = ColorTranslator.yuv_to_rgb(yuv)
 #print("Recovered RGB:", round(rgb_recovered[0]), round(rgb_recovered[1]), round(rgb_recovered[2]))
-croissant_444 = Image.open("croissant_444.png").convert("RGB")
-croissant_420 = Image.open("croissant_420.png").convert("RGB")
-croissant_422 = Image.open("croissant_422.png").convert("RGB")
-croissant_411 = Image.open("croissant_411.png").convert("RGB")
-print(croissant_444)
-print(croissant_420)
-print(croissant_422)
-print(croissant_411.size())
+croissant_444 = ColorTranslator.rgb_to_yuv_image(np.array(Image.open("croissant_444.png").convert("RGB")))
+croissant_420 = ColorTranslator.rgb_to_yuv_image(np.array(Image.open("croissant_420.png").convert("RGB")))
+croissant_422 = ColorTranslator.rgb_to_yuv_image(np.array(Image.open("croissant_422.png").convert("RGB")))
+croissant_411 = ColorTranslator.rgb_to_yuv_image(np.array(Image.open("croissant_411.png").convert("RGB")))
 
+blurred_croissant_444 = gaussian_filter(croissant_444[:,:,0], sigma=1)
+blurred_croissant_420 = gaussian_filter(croissant_420[:,:,0], sigma=1)
+blurred_croissant_422 = gaussian_filter(croissant_422[:,:,0], sigma=1)
+blurred_croissant_411 = gaussian_filter(croissant_411[:,:,0], sigma=1)
 
-img = np.array(Image.open("croissant.png").convert("RGB"))
+blurred_croissant_444 = np.stack([blurred_croissant_444, croissant_444[:,:,1], croissant_444[:,:,2]], axis=2)
+blurred_croissant_420 = np.stack([blurred_croissant_420, croissant_420[:,:,1], croissant_420[:,:,2]], axis=2)
+blurred_croissant_422 = np.stack([blurred_croissant_422, croissant_422[:,:,1], croissant_422[:,:,2]], axis=2)
+blurred_croissant_411 = np.stack([blurred_croissant_411, croissant_411[:,:,1], croissant_411[:,:,2]], axis=2)
 
-yuv = ColorTranslator.rgb_to_yuv_image(img)
+Image.fromarray(ColorTranslator.yuv_to_rgb(blurred_croissant_444).astype(np.uint8)).save("blurred_croissant_444.png")
+Image.fromarray(ColorTranslator.yuv_to_rgb(blurred_croissant_420).astype(np.uint8)).save("blurred_croissant_420.png")
+Image.fromarray(ColorTranslator.yuv_to_rgb(blurred_croissant_422).astype(np.uint8)).save("blurred_croissant_422.png")
+Image.fromarray(ColorTranslator.yuv_to_rgb(blurred_croissant_411).astype(np.uint8)).save("blurred_croissant_411.png")
