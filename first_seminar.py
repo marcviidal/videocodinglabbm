@@ -107,6 +107,24 @@ class Codec8x8:
     def decode(block, quality):
         q = Codec8x8.quant_table(quality)
         return Codec8x8.idct(block * q)
+
+    def rle_encode(values):
+        """Codifica una serie comparells (valor, repeticions). """
+        encoded = []
+        for v in values:
+            if encoded and encoded[-1][0] == v:
+                encoded[-1] = (v, encoded[-1][1] + 1)
+            else:
+                encoded.append((v, 1))
+        return encoded
+
+
+    def rle_decode(pairs):
+        """Decodifica una llista de parells (valor, repeticions) a la serie original."""
+        decoded = []
+        for v, count in pairs:
+            decoded.extend([v] * count)
+        return decoded
     
 
 #Task 1: rgb_to yuv and yuv_to_rgb
@@ -156,17 +174,30 @@ class Codec8x8:
 # assert (ColorTranslator.inverse_zigzag(z) == m).all()
 
 # Task 6: DCT and IDCT
-rng = np.random.default_rng(0)
-block = np.clip(np.add.outer(np.arange(8) * 8, np.arange(8) * 8) + 60 + rng.normal(0, 6, (8, 8)), 0, 255)
+# rng = np.random.default_rng(0)
+# block = np.clip(np.add.outer(np.arange(8) * 8, np.arange(8) * 8) + 60 + rng.normal(0, 6, (8, 8)), 0, 255)
 
-# La DCT sola es (casi) reversible: sólo el redondeo introduce error
-print("Original block:\n", np.round(block).astype(int))
-print("DCT only error:", np.abs(Codec8x8.idct(Codec8x8.dct(block)) - np.round(block)).max())
+# # La DCT sola es (casi) reversible: sólo el redondeo introduce error
+# print("Original block:\n", np.round(block).astype(int))
+# print("DCT only error:", np.abs(Codec8x8.idct(Codec8x8.dct(block)) - np.round(block)).max())
 
-for quality in [90, 50, 10]:
-    enc = Codec8x8.encode(block, quality)
-    dec = Codec8x8.decode(enc, quality)
-    print(f"\nQuality {quality}: zeros = {(enc == 0).sum()}/64, "
-          f"av. error = {np.abs(dec - block).mean():.2f}")
-    print(enc)
+# for quality in [90, 50, 10]:
+#     enc = Codec8x8.encode(block, quality)
+#     dec = Codec8x8.decode(enc, quality)
+#     print(f"\nQuality {quality}: zeros = {(enc == 0).sum()}/64, " f"av. error = {np.abs(dec - block).mean():.2f}")
+#     print(enc)
 
+
+
+# Task 7: RLE encode and decode
+
+# Prueba: ida y vuelta con una serie típica tras zigzag (ceros al final)
+series = [26, -3, 0, -3, -2, -6, 2, -4, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+pairs = Codec8x8.rle_encode(series)
+print(pairs)
+series_recovered = Codec8x8.rle_decode(pairs)
+print(series_recovered)
+
+
+# despres de quantitzar i ordenar en zigzag, les altes frequències son quasi tot ceros seguidos, així que RLE els resumeix en un sol
+# parell (0, n) en lloc de n valors.
