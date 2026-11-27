@@ -3,11 +3,24 @@ import subprocess
 import numpy as np
 from PIL import Image
 from scipy.ndimage import gaussian_filter
+from scipy.fft import dctn, idctn
+
 
 ZIGZAG_ORDER = sorted(
     ((i, j) for i in range(8) for j in range(8)),
     key=lambda p: (p[0] + p[1], p[0] if (p[0] + p[1]) % 2 else -p[0]),
 )
+
+LUMA_Q_TABLE = np.array([
+    [16, 11, 10, 16,  24,  40,  51,  61],
+    [12, 12, 14, 19,  26,  58,  60,  55],
+    [14, 13, 16, 24,  40,  57,  69,  56],
+    [14, 17, 22, 29,  51,  87,  80,  62],
+    [18, 22, 37, 56,  68, 109, 103,  77],
+    [24, 35, 55, 64,  81, 104, 113,  92],
+    [49, 64, 78, 87, 103, 121, 120, 101],
+    [72, 92, 95, 98, 112, 100, 103,  99],
+])
 
 class ColorTranslator:
     def rgb_to_yuv_image(rgb):
@@ -65,7 +78,36 @@ class ColorTranslator:
         for k, (i, j) in enumerate(ZIGZAG_ORDER):
             block[i, j] = values[k]
         return block
+
+
+class Codec8x8:
+    def dct(block):
+        return dctn(block - 128, norm='ortho')
+        #restem 128 per centrar la DCT al voltant de 0, com JPEG
+    def idct(block):
+        return np.clip(np.round(idctn(block, type=2, norm="ortho") + 128), 0, 255)
+
+    def quant_table(quality):
+        """Escala la taula estàndard de quantització de luminància segons la qualitat (1-100)."""
+        quality = np.clip(quality, 1, 100)
         
+        if quality < 50: 
+            scale = 5000 / quality
+        else: 
+            scale = 200 - 2 * quality
+
+        table = np.floor((LUMA_Q_TABLE * scale + 50) / 100)
+
+        return np.clip(table, 1, 255)
+
+    def encode(block,quality):
+        q = Codec8x8.quant_table(quality)
+        return np.round(Codec8x8.dct(block) / q).astype(int)
+
+    def decode(block, quality):
+        q = Codec8x8.quant_table(quality)
+        return Codec8x8.idct(block * q)
+    
 
 #Task 1: rgb_to yuv and yuv_to_rgb
 
@@ -108,7 +150,23 @@ class ColorTranslator:
 
 # Task 5: Zigzag and inverse zigzag
 
-m = np.arange(64).reshape(8, 8)
-z = ColorTranslator.zigzag(m)
-print(z[:6])  # esperado: [0, 1, 8, 16, 9, 2]
-assert (ColorTranslator.inverse_zigzag(z) == m).all()
+# m = np.arange(64).reshape(8, 8)
+# z = ColorTranslator.zigzag(m)
+# print(z[:6])  # esperado: [0, 1, 8, 16, 9, 2]
+# assert (ColorTranslator.inverse_zigzag(z) == m).all()
+
+# Task 6: DCT and IDCT
+rng = np.random.default_rng(0)
+block = np.clip(np.add.outer(np.arange(8) * 8, np.arange(8) * 8) + 60 + rng.normal(0, 6, (8, 8)), 0, 255)
+
+# La DCT sola es (casi) reversible: sólo el redondeo introduce error
+print("Original block:\n", np.round(block).astype(int))
+print("DCT only error:", np.abs(Codec8x8.idct(Codec8x8.dct(block)) - np.round(block)).max())
+
+for quality in [90, 50, 10]:
+    enc = Codec8x8.encode(block, quality)
+    dec = Codec8x8.decode(enc, quality)
+    print(f"\nQuality {quality}: zeros = {(enc == 0).sum()}/64, "
+          f"av. error = {np.abs(dec - block).mean():.2f}")
+    print(enc)
+
