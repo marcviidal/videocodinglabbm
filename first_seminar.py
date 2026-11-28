@@ -1,3 +1,4 @@
+import os
 import subprocess
 
 import numpy as np
@@ -192,12 +193,49 @@ class Codec8x8:
 # Task 7: RLE encode and decode
 
 # Prueba: ida y vuelta con una serie típica tras zigzag (ceros al final)
-series = [26, -3, 0, -3, -2, -6, 2, -4, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
-pairs = Codec8x8.rle_encode(series)
-print(pairs)
-series_recovered = Codec8x8.rle_decode(pairs)
-print(series_recovered)
+# series = [26, -3, 0, -3, -2, -6, 2, -4, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+# pairs = Codec8x8.rle_encode(series)
+# print(pairs)
+# series_recovered = Codec8x8.rle_decode(pairs)
+# print(series_recovered)
 
 
 # despres de quantitzar i ordenar en zigzag, les altes frequències son quasi tot ceros seguidos, així que RLE els resumeix en un sol
 # parell (0, n) en lloc de n valors.
+
+# EXERCICI 8
+
+def psnr(a, b):
+    mse = np.mean((a.astype(float) - b.astype(float)) ** 2)
+    return 10 * np.log10(255 ** 2 / mse) #per calcular el psnr entre les imatges origians i reconstuides 
+os.makedirs("ex8", exist_ok=True)
+subprocess.run(["ffmpeg", "-y", "-i", "videocodinglabbm\src\Girasol.jpg", "-vf", "format=gray", "ex8/gray.png"],
+               check=True, capture_output=True)  # versió en blanc i negre feta amb FFmpeg
+gray = np.array(Image.open("ex8/gray.png").convert("L"))
+h, w = gray.shape
+
+for quality in [90, 50, 10]:
+    rec = np.zeros(gray.shape)
+    symbols = 0
+    for i in range(0, gray.shape[0], 8):
+        for j in range(0, gray.shape[1], 8):
+            # codificar
+            coeffs = Codec8x8.encode(gray[i:i+8, j:j+8].astype(float), quality)
+            rle = Codec8x8.rle_encode(ColorTranslator.zigzag(coeffs))
+            symbols += len(rle)
+            # descodificar
+            block = ColorTranslator.inverse_zigzag(Codec8x8.rle_decode(rle))
+            rec[i:i+8, j:j+8] = Codec8x8.decode(block, quality)
+
+    rec = rec[:h, :w].astype(np.uint8)
+    Image.fromarray(rec).save(f"ex8/mini_q{quality}.png")
+    
+    print(f"Mini-JPEG q={quality}: {symbols} RLE symbols (~{3*symbols} bytes), PSNR {psnr(gray, rec):.2f} dB")
+
+# JPEG amb FFmpeg
+for n in [2, 10, 31]:
+    subprocess.run(["ffmpeg", "-y", "-i", "ex8/gray.png", "-q:v", str(n), f"ex8/ffmpeg_q{n}.jpg"],
+                   check=True, capture_output=True)
+    jpg = np.array(Image.open(f"ex8/ffmpeg_q{n}.jpg").convert("L"))
+    print(f"FFmpeg q:v={n}: {os.path.getsize(f'ex8/ffmpeg_q{n}.jpg')} bytes, PSNR {psnr(gray, jpg):.2f} dB")
+
