@@ -54,12 +54,11 @@ class ColorTranslator:
         return rgb
     
     def resize(src, dst, factor, sws_flags=None):
-        """Reduce la imagen a 1/factor con FFmpeg (p. ej. factor=2 -> 1/2).
+        """Redueix la imagen a 1/factor amb FFmpeg (p. ej. factor=2 -> 1/2).
 
-        sws_flags: algoritmo de escalado ('bilinear', 'lanczos', 'neighbor'...).
-        Si es None, FFmpeg usa el suyo por defecto (bicubic).
+        sws_flags: algoritme d'escalat ('bilinear', 'lanczos', 'neighbor'...).
+        Si es None, FFmpeg per defecte bicubic.
         """
-        # -2 mantiene la proporción y fuerza un valor par, por si el formato lo exige
         scale = f"scale=iw/{factor}:ih/{factor}"
         if sws_flags:
             scale += f":flags={sws_flags}"
@@ -68,13 +67,13 @@ class ColorTranslator:
             check=True, capture_output=True)
 
     def zigzag(block):
-        """Lee una matriz 8x8 en zigzag y devuelve una lista de 64 valores."""
+        """Llegeix una matriu 8x8 en zigzag i retorna una llista de 64 valors."""
         block = np.asarray(block)
         return [block[i, j] for i, j in ZIGZAG_ORDER]
 
 
     def inverse_zigzag(values):
-        """Reconstruye la matriz 8x8 a partir de la lista de 64 valores."""
+        """Reconstrueix la matriu 8x8 a partir de la llista de 64 valors."""
         values = np.asarray(values)
         block = np.zeros((8, 8), dtype=values.dtype)
         for k, (i, j) in enumerate(ZIGZAG_ORDER):
