@@ -1,10 +1,11 @@
 import os
 import subprocess
-
+import pywt
 import numpy as np
 from PIL import Image
 from scipy.ndimage import gaussian_filter
 from scipy.fft import dctn, idctn
+from sympy import re
 
 
 ZIGZAG_ORDER = sorted(
@@ -127,6 +128,14 @@ class Codec8x8:
             decoded.extend([v] * count)
         return decoded
     
+class DWT:
+
+    def encode(self, img):
+        return pywt.dwt2(img.astype(float), "bior1.3") #fan servir aquesta funcio a la documentacio de pywt a https://pywavelets.readthedocs.io/en/latest/
+    
+    def decode(self, coeffs):
+        rec = pywt.idwt2(coeffs, "bior1.3")
+        return np.clip(np.round(rec), 0, 255).astype(np.uint8) #hem de fer un clip perque la IDWT pot donar valors fora del rang [0, 255] i hem de convertir a uint8
 
 #Task 1: rgb_to yuv and yuv_to_rgb
 
@@ -204,38 +213,82 @@ class Codec8x8:
 # parell (0, n) en lloc de n valors.
 
 # EXERCICI 8
+#fem tota la cadena, primer gem de agafar la imatge grisa despres la tallem en blocs de 8x8 amb el codec8x8, despres fme la DCT,. quantitzem, 
+#apliquem el zigzag i RLE, i la reconstruim fent la RLE inversa, zigzag invers, desquantitzacio i IDCT. Finalment guardem la imatge reconstruida
+#i calculem el PSNR entre la imatge original i la reconstruida.
 
 def psnr(a, b):
     mse = np.mean((a.astype(float) - b.astype(float)) ** 2)
     return 10 * np.log10(255 ** 2 / mse) #per calcular el psnr entre les imatges origians i reconstuides 
-os.makedirs("ex8", exist_ok=True)
-subprocess.run(["ffmpeg", "-y", "-i", "videocodinglabbm\src\Girasol.jpg", "-vf", "format=gray", "ex8/gray.png"],
-               check=True, capture_output=True)  # versió en blanc i negre feta amb FFmpeg
-gray = np.array(Image.open("ex8/gray.png").convert("L"))
-h, w = gray.shape
+os.makedirs("ex8", exist_ok=True)#fem una carpeta on guardar les imatges reconstruides i les fetes amb ffmpeg
 
-for quality in [90, 50, 10]:
+subprocess.run(["ffmpeg", "-y", "-i", "src/Girasol.jpg", "-vf", "format=gray", "ex8/gray.png"],
+               check=True, capture_output=True)  
+
+gray = np.array(Image.open("ex8/gray.png").convert("L")) #passem la imatge a escala de grisos
+h, w = gray.shape
+padded = np.pad(gray, ((0, (-h) % 8), (0, (-w) % 8)), mode="edge")
+
+for quality in [90, 50, 10]: #per cada qualitat que volem provar codifiquem i descodifiquem la imatge
     rec = np.zeros(gray.shape)
     symbols = 0
     for i in range(0, gray.shape[0], 8):
         for j in range(0, gray.shape[1], 8):
-            # codificar
-            coeffs = Codec8x8.encode(gray[i:i+8, j:j+8].astype(float), quality)
-            rle = Codec8x8.rle_encode(ColorTranslator.zigzag(coeffs))
-            symbols += len(rle)
-            # descodificar
-            block = ColorTranslator.inverse_zigzag(Codec8x8.rle_decode(rle))
-            rec[i:i+8, j:j+8] = Codec8x8.decode(block, quality)
+            #codifiquem
+            coeffs = Codec8x8.encode(gray[i:i+8, j:j+8].astype(float), quality) #DCT, quantitzacio i arrodonim
+            rle = Codec8x8.rle_encode(ColorTranslator.zigzag(coeffs)) #aqui apliquem el zigzag i RLE per reduir la mida de la imatge
+            symbols += len(rle) #contem el nombre de simbols RLE que hem generat per saber la mida final de la imatge
+            #descodifiquem
+            block = ColorTranslator.inverse_zigzag(Codec8x8.rle_decode(rle)) #revertim el RLE i el zigzag per obtenir els coeficients de la DCT
+            rec[i:i+8, j:j+8] = Codec8x8.decode(block, quality) #aqui apliquem la IDCT i desquantitzacio per reconstruir la imatge
 
-    rec = rec[:h, :w].astype(np.uint8)
+    rec = rec[:h, :w].astype(np.uint8) #retallem la imatge reconstruida a la mida original
     Image.fromarray(rec).save(f"ex8/mini_q{quality}.png")
     
-    print(f"Mini-JPEG q={quality}: {symbols} RLE symbols (~{3*symbols} bytes), PSNR {psnr(gray, rec):.2f} dB")
+    print(f"Mini-JPEG q={quality}: {symbols} RLE symbols ({3*symbols} bytes), PSNR {psnr(gray, rec):.2f} dB")
 
-# JPEG amb FFmpeg
+#Aqui fem el mateic amb ffmpeg per comparar els resultats amb el nostre
 for n in [2, 10, 31]:
     subprocess.run(["ffmpeg", "-y", "-i", "ex8/gray.png", "-q:v", str(n), f"ex8/ffmpeg_q{n}.jpg"],
                    check=True, capture_output=True)
     jpg = np.array(Image.open(f"ex8/ffmpeg_q{n}.jpg").convert("L"))
     print(f"FFmpeg q:v={n}: {os.path.getsize(f'ex8/ffmpeg_q{n}.jpg')} bytes, PSNR {psnr(gray, jpg):.2f} dB")
 
+#EXERCICI 9: fem el mateix amb una imatge en color, primer la convertim a YUV, 
+#i després codifiquem i descodifiquem cada canal per separat. 
+#Finalment guardem la imatge reconstruida i calculem el PSNR entre la imatge original i la reconstruida.
+
+YUV = ColorTranslator.rgb_to_yuv_image(np.array(Image.open("src/Girasol.jpg").convert("RGB")))
+h, w, _ = YUV.shape
+
+os.makedirs("ex9", exist_ok=True) #fem carpeta on guardar les imatges reconstruides i les fetes amb ffmpeg
+subprocess.run(["ffmpeg", "-y", "-i", "src/Girasol.jpg", "-vf", "format=gray", "ex9/gray.png"],
+               check=True, capture_output=True)
+gray = np.array(Image.open("ex9/gray.png").convert("L"))
+LL, (LH, HL, HH) = DWT().encode(gray) #apliquem la DWT a la imatge en grisos
+
+for name, band in [("LL", LL), ("LH", LH), ("HL", HL), ("HH", HH)]: 
+    Image.fromarray(band.astype(np.uint8)).save(f"ex9/{name}.png") #guardem les bandes de la DWT
+rec = DWT().decode((LL, (LH, HL, HH))) #reconstruim la imatge a partir de les bandes de la DWT
+Image.fromarray(rec.astype(np.uint8)).save("ex9/reconstructed.png") #guardem la imatge reconstruida
+
+subprocess.run(["ffmpeg", "-y", "-i", "ex9/gray.png", "-q:v", "28", "ex9/girasolJPEG.jpg"],
+               check=True, capture_output=True)  # JPEG amb ffmpeg amb qualitat baixa
+ratio = gray.size / os.path.getsize("ex9/girasolJPEG.jpg") #calculem la relacio de compressio
+#fem un JPEG2000 amb el mateix factor de compressio que el JPEG amb ffmpeg
+subprocess.run(["ffmpeg", "-y", "-i", "ex9/gray.png", "-c:v", "jpeg2000", "-pred", "1", "-layer_rates", str(ratio), "-frames:v", "1", "ex9/girasolJPEG2000.jp2"], check=True, capture_output=True)
+print("JPEG:", os.path.getsize("ex9/girasolJPEG.jpg"), "bytes, JPEG2000:", os.path.getsize("ex9/girasolJPEG2000.jp2"), "bytes")
+
+#PSNR i SSIM amb els FFMPEG filters
+psnrjpeg = subprocess.run(["ffmpeg", "-i", "ex9/girasolJPEG.jpg", "-i", "ex9/gray.png", "-lavfi", f"[0:v]format=gray[d];[1:v]format=gray[r];[d][r]psnr", "-f", "null", "-"], capture_output=True, text=True)
+psnrjpeg2000 = subprocess.run(["ffmpeg", "-i", "ex9/girasolJPEG2000.jp2", "-i", "ex9/gray.png", "-lavfi", f"[0:v]format=gray[d];[1:v]format=gray[r];[d][r]psnr", "-f", "null", "-"], capture_output=True, text=True)
+ssimjpeg = subprocess.run(["ffmpeg", "-i", "ex9/girasolJPEG.jpg", "-i", "ex9/gray.png", "-lavfi", f"[0:v]format=gray[d];[1:v]format=gray[r];[d][r]ssim", "-f", "null", "-"], capture_output=True, text=True)
+ssimjpeg2000 = subprocess.run(["ffmpeg", "-i", "ex9/girasolJPEG2000.jp2", "-i", "ex9/gray.png", "-lavfi", f"[0:v]format=gray[d];[1:v]format=gray[r];[d][r]ssim", "-f", "null", "-"], capture_output=True, text=True)
+
+psnr_jpeg = re.search(r"average:([\d.]+)", psnrjpeg.stderr).group(1)
+psnr_jpeg2000 = re.search(r"average:([\d.]+)", psnrjpeg2000.stderr).group(1)
+ssim_jpeg = re.search(r"All:([\d.]+)", ssimjpeg.stderr).group(1)
+ssim_jpeg2000 = re.search(r"All:([\d.]+)", ssimjpeg2000.stderr).group(1)
+
+print("JPEG PSNR:", psnr_jpeg, "dB, SSIM:", ssim_jpeg)
+print("JPEG2000 PSNR:", psnr_jpeg2000, "dB, SSIM:", ssim_jpeg2000)
