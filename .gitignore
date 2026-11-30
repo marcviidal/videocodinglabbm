@@ -1,4 +1,23 @@
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Entornos
 .venv/
-ex4/
-ex8/
-ex9/
+
+# IDE
+.idea/
+.vscode/
+
+# Salidas generadas y archivos temporales
+data/
+*.tmp
+
+# Archivos grandes (la práctica pide no subir imágenes o vídeos de más de unos pocos MB)
+*.mp4
+*.avi
+*.mov
+*.mkv
