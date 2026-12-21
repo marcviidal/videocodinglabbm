@@ -1,0 +1,22 @@
+services:
+  api:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      FFMPEG_URL: http://ffmpeg:8001
+    depends_on:
+      ffmpeg:
+        condition: service_healthy
+
+  ffmpeg:
+    build: ./ffmpeg
+    healthcheck:
+      test:
+        - CMD
+        - python3
+        - -c
+        - "import urllib.request; urllib.request.urlopen('http://localhost:8001/health', timeout=2)"
+      interval: 5s
+      timeout: 3s
+      retries: 10

@@ -2,10 +2,12 @@
 # Small Debian image
 FROM debian:bookworm-slim
 
-# Install only FFmpeg, then clean the apt cache to keep the image small
+# Install FFmpeg and Python for the HTTP service.
 RUN apt-get update \
-    && apt-get install -y --no-install-recommends ffmpeg \
+    && apt-get install -y --no-install-recommends ffmpeg python3 \
     && rm -rf /var/lib/apt/lists/*
 
-# Folder where the API and this container will share files later (exercise 5)
-WORKDIR /data
+WORKDIR /service
+COPY server.py battle.py ./
+EXPOSE 8001
+CMD ["python3", "server.py"]

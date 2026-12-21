@@ -8,11 +8,14 @@ WORKDIR /app
 COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 
-# Now copy the rest of the code
-COPY . .
+# Copy application code and tests after installing dependencies.
+COPY app/ ./app/
+COPY services/ ./services/
+COPY tests/ ./tests/
+COPY pytest.ini .
 
 # Document the port the API uses
 EXPOSE 8000
 
 # Command that starts the API (0.0.0.0 so it's reachable from outside the container)
-CMD ["uvicorn", "practice1:app", "--host", "0.0.0.0", "--port", "8000"]
+CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000"]
