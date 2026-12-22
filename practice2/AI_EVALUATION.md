@@ -25,3 +25,18 @@ The AI should have checked the full checklist earlier, kept updates brief, and
 verified each deliverable before calling it complete. Time spent fixing the
 bug was not recorded. I cannot identify a clear intentional lie, but the AI
 did lose focus and needed repeated reminders to stay on task.
+
+## Code reduction measurements
+
+The measurements cover Python files in `app`, `services`, `ffmpeg`, and
+`tests`. Tests were run locally with Python 3.14.
+
+| Metric | Before | After |
+| --- | ---: | ---: |
+| Python code lines (cloc) | 802 | 797 |
+| Test coverage | 62% | 63% |
+| Average Radon complexity | 3.76 | 3.62 |
+| `transcode_hls_ladder` complexity | 14 | 11 |
+
+The refactored version passed all 26 tests. Coverage includes the FFmpeg
+worker server, which is not directly exercised by the current tests.
