@@ -3,10 +3,12 @@
 import json
 import math
 import subprocess
+import subprocess
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import parse_qs, urlparse
 
 from battle import compare
+from video import process_video
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -25,6 +27,9 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_POST(self):
         url = urlparse(self.path)
+        if url.path.startswith("/video/"):
+            self.video(url)
+            return
         if url.path == "/battle":
             self.battle(url)
             return
@@ -66,6 +71,24 @@ class Handler(BaseHTTPRequestHandler):
             return
 
         self.respond(200, result.stdout, "image/png")
+
+    def video(self, url):
+        try:
+            length = int(self.headers["Content-Length"])
+            if length <= 0:
+                raise ValueError("Empty video")
+            params = {k: v[0] for k, v in parse_qs(url.query).items()}
+            result = process_video(self.rfile.read(length), url.path[7:], params)
+            if isinstance(result, dict):
+                self.respond(200, json.dumps(result).encode(), "application/json")
+            else:
+                self.respond(200, result, "video/mp4")
+        except (ValueError, KeyError, TypeError, subprocess.CalledProcessError):
+            self.respond(400, b"Invalid video or parameters", "text/plain")
+        except subprocess.TimeoutExpired:
+            self.respond(504, b"Video processing timed out", "text/plain")
+        except OSError:
+            self.respond(500, b"Video processing failed", "text/plain")
 
     def battle(self, url):
         try:

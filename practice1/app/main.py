@@ -14,12 +14,89 @@ from starlette.concurrency import run_in_threadpool
 
 from services.codec import Codec8x8
 from services.color import ColorTranslator
-from services.ffmpeg_client import FFmpegError, battle_with_ffmpeg, resize_with_ffmpeg
+from services.ffmpeg_client import (
+    FFmpegError, battle_with_ffmpeg, process_video, resize_with_ffmpeg,
+)
 from services.metrics import psnr
 from services.rle import rle_encode
 from services.zigzag import zigzag
 
 app = FastAPI(title="practice1", description="Mini-JPEG image processing API")
+
+
+async def _video_response(file: UploadFile, operation: str, **params):
+    """Send an uploaded video to the FFmpeg worker."""
+    data = await file.read()
+    if not data:
+        raise HTTPException(status_code=400, detail="Empty video")
+    try:
+        result = await run_in_threadpool(process_video, data, operation, **params)
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
+    except FFmpegError as exc:
+        raise HTTPException(status_code=502, detail=str(exc)) from exc
+    if isinstance(result, dict):
+        return result
+    return Response(
+        result, media_type="video/mp4",
+        headers={"Content-Disposition": 'attachment; filename="output.mp4"'},
+    )
+
+
+@app.post("/video/resolution")
+async def video_resolution(
+    file: UploadFile = File(...),
+    width: int = Query(..., ge=2, le=4096, multiple_of=2),
+    height: int = Query(..., ge=2, le=4096, multiple_of=2),
+):
+    return await _video_response(file, "resolution", width=width, height=height)
+
+
+@app.post("/video/chroma")
+async def video_chroma(
+    file: UploadFile = File(...), sampling: Literal["444", "422", "420"] = "420",
+):
+    return await _video_response(file, "chroma", sampling=sampling)
+
+
+@app.post("/video/info")
+async def video_info(file: UploadFile = File(...)):
+    return await _video_response(file, "info")
+
+
+@app.post("/video/container")
+async def video_container(file: UploadFile = File(...)):
+    """Create a 20-second MP4 with AAC, MP3 and AC3 audio streams."""
+    return await _video_response(file, "container")
+
+
+@app.post("/video/tracks")
+async def video_tracks(file: UploadFile = File(...)):
+    return await _video_response(file, "tracks")
+
+
+@app.post("/video/motion")
+async def video_motion(file: UploadFile = File(...)):
+    return await _video_response(file, "motion")
+
+
+@app.post("/video/histogram")
+async def video_histogram(file: UploadFile = File(...)):
+    return await _video_response(file, "histogram")
+
+
+@app.post("/video/gop")
+async def video_gop(file: UploadFile = File(...)):
+    return await _video_response(file, "gop")
+
+
+@app.post("/video/encode-gop")
+async def video_encode_gop(
+    file: UploadFile = File(...),
+    g: int = Query(12, ge=1, le=1000),
+    bf: int = Query(2, ge=0, le=16),
+):
+    return await _video_response(file, "encode-gop", g=g, bf=bf)
 
 
 class RGBRequest(BaseModel):

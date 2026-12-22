@@ -8,6 +8,6 @@ RUN apt-get update \
     && rm -rf /var/lib/apt/lists/*
 
 WORKDIR /service
-COPY server.py battle.py ./
+COPY server.py battle.py video.py ./
 EXPOSE 8001
 CMD ["python3", "server.py"]

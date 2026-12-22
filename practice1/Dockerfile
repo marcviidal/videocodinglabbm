@@ -11,6 +11,7 @@ RUN pip install --no-cache-dir -r requirements.txt
 # Copy application code and tests after installing dependencies.
 COPY app/ ./app/
 COPY services/ ./services/
+COPY ffmpeg/video.py ./ffmpeg/video.py
 COPY tests/ ./tests/
 COPY pytest.ini .
 
