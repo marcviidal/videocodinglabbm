@@ -1,30 +1,58 @@
 # AI context
 
+Context for AI coding agents working on this repository. Read it before changing code. If it disagrees with the code, trust the code and report the difference.
+
+## Project
+
+A FastAPI image and video processing service. P1 is "JPEG as a Service". S2 (MPEG-4 lab) adds video features to the same application: **new features are new endpoints**.
+
 ## Architecture
 
-- `first_seminar/first_seminar.py` is the standalone seminar exercise script. Its sibling directories hold source images and generated examples.
-- `practice1/` contains the JPEG as a Service application. `app/main.py` defines FastAPI routes for the P1 image operations and the S2 video routes. `services/` contains reusable color conversion, 8×8 codec, zigzag, RLE, DWT, PSNR and resize helpers.
-- `services/ffmpeg_client.py` calls the separate HTTP service in `ffmpeg/server.py`. `ffmpeg/battle.py` uses FFmpeg to compare JPEG and JPEG2000 sizes and metrics. The API handles color conversion, chroma and mini-JPEG locally.
-- `practice1/s2/` groups S2-specific documentation, prompts, evidence, the evidence-collection script, video tests, and an isolated histogram candidate. The running video routes are integrated with the shared P1 API and FFmpeg service in `practice1/app/main.py`, `practice1/services/ffmpeg_client.py`, and `practice1/ffmpeg/`.
-- `compose.yaml` starts the API on port 8000 and the FFmpeg service on port 8001 within the Compose network. The API depends on the FFmpeg health check.
+```text
+client -> api (FastAPI, port 8000) -> HTTP -> ffmpeg service (port 8001, Compose network)
+```
+
+| Path | Contents |
+|---|---|
+| `first_seminar/first_seminar.py` | Standalone seminar script. Sibling directories hold source images and examples. |
+| `practice1/app/main.py` | All FastAPI routes: P1 image operations and S2 video routes |
+| `practice1/services/` | Color conversion, 8×8 codec, zigzag, RLE, DWT, PSNR, resize |
+| `practice1/services/ffmpeg_client.py` | HTTP client for the FFmpeg service |
+| `practice1/ffmpeg/server.py` | FFmpeg HTTP service, shared by image and video processing |
+| `practice1/ffmpeg/battle.py` | JPEG vs JPEG2000 size and metric comparison |
+| `practice1/s2/` | S2 documentation, prompts, evidence, evidence-collection script, video tests and an isolated histogram candidate (not the running route) |
+| `compose.yaml` | Starts `api` and `ffmpeg`. `api` waits for the FFmpeg health check. |
+
+Color conversion, chroma and mini-JPEG for **images** run locally in the API.
 
 ## Conventions
 
-- Keep route handling in `app/main.py` and reusable image operations in `services/`. Add P1 tests under `practice1/tests/` and S2 video tests under `practice1/s2/tests/`.
-- Use NumPy arrays for numerical operations and Pillow for image loading and encoding. Uploaded images are oriented with EXIF transpose before processing.
-- Preserve the existing API field names, response formats and parameter bounds. Resize returns PNG, chroma returns JPEG, and mini-JPEG and battle return JSON. A null PSNR denotes a lossless reconstruction.
-- Python dependencies are pinned where specified in `practice1/requirements.txt`. Keep generated caches and large media out of Git as described in `.gitignore`.
+- Python only, unless an exception is justified.
+- Follow PEP 8 and comment code so it is understandable.
+- Cite the source in a comment for any code copied from the internet.
+- Route handling goes in `app/main.py`, reusable operations in `services/`.
+- Use NumPy for numerical work and Pillow for image loading and encoding. Apply EXIF transpose to uploaded images before processing.
+- Preserve existing API field names, response formats and parameter bounds.
+  - Image resize returns PNG. Image chroma returns JPEG.
+  - Mini-JPEG and battle return JSON. A null PSNR means lossless reconstruction.
+- Keep dependencies pinned where `practice1/requirements.txt` pins them.
+- Keep videos, large media and caches out of Git (`.gitignore`). **Never commit a video.**
 
 ## Calling FFmpeg
 
-- Use `resize_with_ffmpeg(image_bytes, factor)` or `battle_with_ffmpeg(image_bytes, target_bytes)` from `services.ffmpeg_client`. The client posts PNG bytes to `/resize` or `/battle`, using `FFMPEG_URL` or the default `http://ffmpeg:8001`.
-- The API runs these blocking calls in a thread pool and maps `FFmpegError` to HTTP 502. Resize divides each dimension by the factor. Battle reports the actual encoded sizes closest to the target found by its search.
-- The FFmpeg container invokes `ffmpeg` with subprocess argument lists. Resize streams through stdin and stdout. Battle uses a temporary directory per request and reads PSNR and SSIM from FFmpeg output. S2 video processing also runs in this shared FFmpeg service.
-- `services/resize.py` also provides a direct file-based FFmpeg helper used by its unit test. This requires an FFmpeg executable on PATH.
+- From the API, go through `services/ffmpeg_client.py`. Do not run FFmpeg from a route.
+- `resize_with_ffmpeg(image_bytes, factor)` divides each dimension by `factor`.
+- `battle_with_ffmpeg(image_bytes, target_bytes)` reports the actual encoded sizes closest to the target.
+- Both post PNG bytes to `/resize` or `/battle`, using `FFMPEG_URL` (default `http://ffmpeg:8001`).
+- These calls block, so the API runs them in a thread pool. `FFmpegError` maps to HTTP 502.
+- Inside the FFmpeg service, pass `subprocess` argument lists, never a shell string.
+- Image resize streams through stdin/stdout. Battle uses a temporary directory per request and reads PSNR and SSIM from FFmpeg output.
+- S2 video processing also runs in this service. Read the existing video routes and client functions and follow their pattern.
+- Exception: `services/resize.py` has a direct file-based helper used by its unit test. It needs `ffmpeg` on `PATH`.
 
 ## Run and test
 
-From the repository root, enter `practice1` first.
+From the repository root (PowerShell):
 
 ```powershell
 cd practice1
@@ -34,55 +62,48 @@ docker compose run --rm api pytest --cov=app --cov=services --cov-report=term-mi
 docker compose down
 ```
 
-Swagger is available at [http://localhost:8000/docs](http://localhost:8000/docs) while the services are running. See `practice1/README.md` for request examples.
+- Swagger: <http://localhost:8000/docs>. Request examples: `practice1/README.md`.
+- P1 tests go in `practice1/tests/`, S2 tests in `practice1/s2/tests/`. Check that the pytest output includes both.
+- Without Docker: install `requirements.txt` and run `python -m pytest` from `practice1`.
+- API unit tests use `TestClient` and monkeypatch the FFmpeg client.
+- Container integration tests run only when `FFMPEG_URL` is set and reachable (Compose sets it). A skipped test is not a passed test.
 
-For local testing, install `requirements.txt` in a Python environment and run `python -m pytest` from `practice1`. The direct resize test needs FFmpeg on PATH. API unit tests use `TestClient` and monkeypatch the FFmpeg client calls. Container integration tests run when `FFMPEG_URL` is set and the service is reachable. Without that variable they are skipped. Compose supplies it to the API container.
+## S2 requirements
 
+| Ex | Feature | Evidence to deliver |
+|---|---|---|
+| 1 | AI context file; same agent task with and without it | This file and the comparison |
+| 2 | Change the resolution of Big Buck Bunny (BBB) | Endpoint and prompt |
+| 3 | Change video chroma subsampling | Endpoint, prompt, sizes for 4:4:4, 4:2:2, 4:2:0 |
+| 4 | Video info: at least 5 relevant fields, from `ffprobe` JSON output | Endpoint and example JSON |
+| 5 | 20 s BBB cut; one MP4 with the video plus AAC mono, MP3 stereo (lower bitrate) and AC3 | Endpoint and `ffprobe` output showing 4 tracks |
+| 6 | Count MP4 tracks, with type and codec of each | Endpoint tested on the Ex 5 MP4 |
+| 7 | Video showing macroblocks **and** motion vectors | Video, the first command the AI gave, and what was wrong with it |
+| 8 | Video showing the YUV histogram (`histogram` filter) | Endpoint and screenshot |
+| 9 | Frame type sequence (I/P/B) and size of each frame; compare `-g` and `-bf` values | JSON or chart, and a paragraph written by the student |
+| 10 | One endpoint generated by 2 different AIs | Comparison table (works, lines of code, tests, fix time) and verdict |
 
-# Programming Practice Agent
+Optional: prompt golf, and extending the P1 GitHub Actions workflow to the S2 tests.
 
-## Objective
-Implement the programming assignment described in
-the PowerPoint specification.
+Every exercise also needs its prompts or agent log in `PROMPTS.md` and proof that it works. Each is graded half on working and half on the log and verification. Delivery is a GitHub link shared in Aula Global.
 
-## Instructions
+## Agent workflow
 
-1. Read all assignment documentation before modifying code.
-2. Extract every functional and technical requirement.
-3. Analyse the existing repository structure.
-4. Identify missing or incorrect functionality.
-5. Create an implementation plan.
-6. Implement only changes required by the assignment.
-7. Preserve existing architecture and coding conventions.
-8. Do not remove existing functionality unless required.
-9. Do not invent requirements that are not in the specification.
-10. Run relevant tests after implementation.
-11. Fix errors introduced by your changes.
-12. Never claim a requirement is completed without
-    verifying it.
+1. Read this file and the relevant code. Check what already exists before adding anything.
+2. Map the task to the requirements above and state a short plan.
+3. Change only what the task needs. Keep existing functionality and user work.
+4. Run the relevant tests and fix errors you introduced.
+5. Verify media output itself (`ffprobe`, or view the frames). A zero exit code is not enough, especially for Ex 7.
+6. Add the prompt, actions, commands and verification results to `PROMPTS.md`.
 
-## Workflow
+## Rules
 
-Phase 1: Analyse the PowerPoint.
-Phase 2: Create a requirements checklist.
-Phase 3: Analyse the repository.
-Phase 4: Map requirements to existing code.
-Phase 5: Implement missing functionality.
-Phase 6: Execute tests and validations.
-Phase 7: Generate a compliance report.
-
-## Restrictions
-
-- Do not overwrite existing user work.
+- **Do not write or rewrite the Ex 9 explanation paragraph.** The student writes it without AI.
 - Do not commit or push without permission.
-- Ask before introducing new dependencies.
-- Report any ambiguous requirements.
+- Ask before adding a dependency.
+- Do not invent requirements. Report ambiguous ones.
+- Never invent logs, results or timings, or claim something works without checking it.
 
 ## Final report
 
-Include:
-- Requirements completed.
-- Files created or modified.
-- Tests executed and results.
-- Requirements not completed.
-- Known limitations.
+List the requirements completed and not completed, files created or modified, tests run with results (including skips), and known limitations.
