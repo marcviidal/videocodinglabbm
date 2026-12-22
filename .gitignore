@@ -1,20 +1,45 @@
 # Python
 __pycache__/
 *.pyc
+*.pyo
+*.pyd
 .pytest_cache/
 .coverage
+.coverage.*
+coverage.xml
 htmlcov/
 
 # Entornos
 .venv/
+venv/
+.tox/
 
 # IDE
 .idea/
 .vscode/
+.mypy_cache/
+.ruff_cache/
+.pyright/
+.ipynb_checkpoints/
 
 # Salidas generadas y archivos temporales
 data/
 *.tmp
+*.log
+*.bak
+*.swp
+*.swo
+build/
+dist/
+*.egg-info/
+
+# Configuración local y archivos del sistema
+.env
+.env.*
+!.env.example
+.DS_Store
+Thumbs.db
+Desktop.ini
 
 # Archivos grandes (la práctica pide no subir imágenes o vídeos de más de unos pocos MB)
 *.mp4
