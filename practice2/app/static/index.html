@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FrameForge | Video Lab</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="FrameForge home"><span class="brand-mark">F</span> FRAMEFORGE</a>
+    <span class="topbar-note">P2 VIDEO LAB</span>
+  </header>
+
+  <main class="layout">
+    <section class="intro">
+      <p class="eyebrow">TRANSCODE STUDIO / 01</p>
+      <h1>One source.<br><span>Every screen.</span></h1>
+      <p class="intro-copy">Encode a clip into modern codecs or a ready-to-play resolution ladder.</p>
+    </section>
+
+    <section class="workspace" aria-label="Video transcoding workspace">
+      <form id="encode-form" class="panel">
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">CONFIGURE</p>
+            <h2>Start a new encode</h2>
+          </div>
+          <span class="step-badge">01</span>
+        </div>
+
+        <label class="upload-zone" for="video-file">
+          <span class="upload-icon" aria-hidden="true">+</span>
+          <span class="upload-title">Choose a video to upload</span>
+          <span class="upload-hint">MP4, MOV, MKV or WebM</span>
+          <span id="file-name" class="file-name">No file selected</span>
+          <input id="video-file" type="file" accept="video/*" required>
+        </label>
+
+        <fieldset class="mode-picker">
+          <legend>Output mode</legend>
+          <label class="mode-option">
+            <input type="radio" name="mode" value="codec" checked>
+            <span><strong>Single codec</strong><small>One optimized output</small></span>
+          </label>
+          <label class="mode-option">
+            <input type="radio" name="mode" value="ladder">
+            <span><strong>Encoding ladder</strong><small>Four resolutions in a ZIP</small></span>
+          </label>
+        </fieldset>
+
+        <label id="codec-field" class="field" for="codec">
+          Video codec
+          <select id="codec">
+            <option value="vp8">VP8 · WebM</option>
+            <option value="vp9">VP9 · WebM</option>
+            <option value="h265">H.265 · MP4</option>
+            <option value="av1">AV1 · MP4</option>
+          </select>
+        </label>
+
+        <button id="submit-button" class="primary-button" type="submit">
+          <span>Generate output</span><span aria-hidden="true">↗</span>
+        </button>
+        <p id="status" class="status" role="status" aria-live="polite">Ready when you are.</p>
+        <progress id="progress" max="100" value="0" aria-label="Encode progress"></progress>
+      </form>
+
+      <section class="panel preview-panel" aria-label="Encoded video preview">
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">PREVIEW</p>
+            <h2>Your playback canvas</h2>
+          </div>
+          <span class="live-badge"><i></i> READY</span>
+        </div>
+        <div class="video-frame">
+          <video id="preview" controls playsinline></video>
+          <div id="empty-state" class="empty-state">
+            <span class="play-icon" aria-hidden="true">▶</span>
+            <span>Your encoded video appears here</span>
+          </div>
+        </div>
+        <div id="rendition-field" class="result-controls" hidden>
+          <label class="field" for="rendition">Preview rendition</label>
+          <select id="rendition"></select>
+        </div>
+        <div class="result-footer">
+          <span id="result-label">No output generated</span>
+          <a id="download-link" class="download-link" hidden>Download</a>
+        </div>
+      </section>
+    </section>
+
+    <footer>
+      <span>FRAMEFORGE <b>/</b> P2 ENCODING LAB</span>
+      <span>VP8 · VP9 · H.265 · AV1 · H.264 LADDER</span>
+    </footer>
+  </main>
+  <script src="/app.js"></script>
+</body>
+</html>

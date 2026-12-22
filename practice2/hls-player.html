@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>P2 Adaptive HLS Player</title>
+  <script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.18/dist/hls.min.js"></script>
+  <style>
+    :root {
+      color-scheme: dark;
+      font-family: Segoe UI, sans-serif;
+      background: #10131d;
+      color: #eef1ff;
+    }
+
+    body {
+      max-width: 960px;
+      margin: 48px auto;
+      padding: 0 20px;
+    }
+
+    h1 { margin-bottom: 8px; }
+    p { color: #a9b0c8; }
+    .card {
+      padding: 24px;
+      border: 1px solid #2d3449;
+      border-radius: 16px;
+      background: #191e2c;
+      box-shadow: 0 20px 60px #0005;
+    }
+
+    video {
+      display: block;
+      width: 100%;
+      max-height: 60vh;
+      margin: 20px 0;
+      background: #05070b;
+      border-radius: 10px;
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: end;
+      gap: 12px;
+    }
+
+    label { display: grid; gap: 6px; color: #a9b0c8; font-size: 14px; }
+    input, select, button {
+      min-height: 40px;
+      border: 1px solid #434c66;
+      border-radius: 8px;
+      padding: 0 12px;
+      color: #eef1ff;
+      background: #222a3c;
+      font: inherit;
+    }
+
+    input { width: min(440px, 70vw); }
+    button { cursor: pointer; border-color: #8b7bff; background: #6554e8; }
+    button:hover { background: #7768f0; }
+    select:disabled { opacity: .6; }
+    #status { min-height: 22px; color: #a7f3d0; }
+  </style>
+</head>
+<body>
+  <h1>Adaptive HLS Player</h1>
+  <p>Play the same video at four bitrates and switch quality while it is playing.</p>
+  <main class="card">
+    <div class="controls">
+      <label for="stream-url">
+        Master playlist URL
+        <input id="stream-url" type="text">
+      </label>
+      <button id="load-stream" type="button">Load stream</button>
+      <label for="quality">
+        Playback quality
+        <select id="quality" disabled>
+          <option value="-1">Auto</option>
+        </select>
+      </label>
+    </div>
+    <video id="video" controls playsinline></video>
+    <p id="status" role="status">Ready to load an HLS playlist.</p>
+  </main>
+  <script>
+    const video = document.getElementById("video");
+    const quality = document.getElementById("quality");
+    const streamUrl = document.getElementById("stream-url");
+    const status = document.getElementById("status");
+    let player;
+
+    streamUrl.value = new URLSearchParams(location.search).get("src")
+      || "/practice2/data/hls-demo/master.m3u8";
+
+    function loadStream() {
+      if (player) player.destroy();
+      quality.replaceChildren(new Option("Auto", "-1"));
+      quality.disabled = true;
+      status.textContent = "Loading HLS renditions...";
+
+      if (window.Hls && Hls.isSupported()) {
+        player = new Hls({ capLevelToPlayerSize: false });
+        player.loadSource(streamUrl.value);
+        player.attachMedia(video);
+        player.on(Hls.Events.MANIFEST_PARSED, (_event, data) => {
+          data.levels.forEach((level, index) => {
+            const label = `${level.height}p - ${(level.bitrate / 1000000).toFixed(1)} Mbps`;
+            quality.add(new Option(label, String(index)));
+          });
+          quality.disabled = false;
+          status.textContent = `${data.levels.length} renditions ready - press play to start`;
+        });
+        player.on(Hls.Events.LEVEL_SWITCHED, (_event, data) => {
+          const level = player.levels[data.level];
+          status.textContent = `Playing ${level.height}p - ${(level.bitrate / 1000000).toFixed(1)} Mbps`;
+        });
+        player.on(Hls.Events.ERROR, (_event, data) => {
+          if (data.fatal) status.textContent = `Playback error: ${data.details}`;
+        });
+        quality.onchange = () => {
+          player.currentLevel = Number(quality.value);
+          status.textContent = quality.value === "-1"
+            ? "Adaptive quality selected"
+            : `Switching to ${quality.selectedOptions[0].text}`;
+        };
+      } else if (video.canPlayType("application/vnd.apple.mpegurl")) {
+        video.src = streamUrl.value;
+        status.textContent = "Native HLS playback is available.";
+      } else {
+        status.textContent = "This browser does not support HLS playback.";
+      }
+    }
+
+    document.getElementById("load-stream").addEventListener("click", loadStream);
+    loadStream();
+  </script>
+</body>
+</html>
