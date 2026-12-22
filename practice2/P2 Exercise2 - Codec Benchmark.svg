@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="680" viewBox="0 0 1040 680" role="img" aria-labelledby="title description">
+  <title id="title">BBB codec benchmark at a shared 4 Mbps target</title>
+  <desc id="description">Four horizontal bar charts compare encoding time, file size, VMAF score, and actual average video bitrate for VP8, VP9, H.265, and AV1.</desc>
+  <style>
+    text { font-family: Arial, Helvetica, sans-serif; fill: #202124; }
+    .title { font-size: 23px; font-weight: 700; }
+    .subtitle { font-size: 13px; fill: #5f6368; }
+    .panel-title { font-size: 15px; font-weight: 700; }
+    .tick { font-size: 10px; fill: #6b7280; }
+    .codec { font-size: 12px; }
+    .value { font-size: 11px; font-weight: 700; }
+    .grid { stroke: #dadce0; stroke-width: 1; }
+    .panel-line { stroke: #e5e7eb; stroke-width: 1; }
+    .target { stroke: #b3261e; stroke-width: 2; stroke-dasharray: 5 4; }
+  </style>
+  <rect x="0" y="0" width="1040" height="650" fill="#ffffff"/>
+  <text class="title" x="48" y="36">BBB codec benchmark - shared 4 Mbps target</text>
+  <text class="subtitle" x="48" y="59">20 seconds, 1080p60; actual output bitrates vary by encoder.</text>
+
+  <g aria-label="Encode time in seconds">
+    <text class="panel-title" x="48" y="91">Encode time (seconds)</text>
+    <line class="grid" x1="200" y1="108" x2="200" y2="214"/><line class="grid" x1="375" y1="108" x2="375" y2="214"/><line class="grid" x1="550" y1="108" x2="550" y2="214"/><line class="grid" x1="725" y1="108" x2="725" y2="214"/><line class="grid" x1="900" y1="108" x2="900" y2="214"/>
+    <text class="tick" x="200" y="105" text-anchor="middle">0</text><text class="tick" x="375" y="105" text-anchor="middle">35</text><text class="tick" x="550" y="105" text-anchor="middle">70</text><text class="tick" x="725" y="105" text-anchor="middle">105</text><text class="tick" x="900" y="105" text-anchor="middle">140</text>
+    <text class="codec" x="178" y="129" text-anchor="end">VP8</text><rect x="200" y="117" width="75.1" height="15" rx="2" fill="#4c78a8"/><text class="value" x="282" y="129">15.02</text>
+    <text class="codec" x="178" y="153" text-anchor="end">VP9</text><rect x="200" y="141" width="572.2" height="15" rx="2" fill="#f58518"/><text class="value" x="779" y="153">114.43</text>
+    <text class="codec" x="178" y="177" text-anchor="end">H.265</text><rect x="200" y="165" width="118.7" height="15" rx="2" fill="#54a24b"/><text class="value" x="326" y="177">23.73</text>
+    <text class="codec" x="178" y="201" text-anchor="end">AV1</text><rect x="200" y="189" width="649.8" height="15" rx="2" fill="#e45756"/><text class="value" x="857" y="201">129.96</text>
+    <line class="panel-line" x1="48" y1="223" x2="992" y2="223"/>
+  </g>
+
+  <g aria-label="Output file size in megabytes">
+    <text class="panel-title" x="48" y="251">Output file size (MB)</text>
+    <line class="grid" x1="200" y1="268" x2="200" y2="374"/><line class="grid" x1="375" y1="268" x2="375" y2="374"/><line class="grid" x1="550" y1="268" x2="550" y2="374"/><line class="grid" x1="725" y1="268" x2="725" y2="374"/><line class="grid" x1="900" y1="268" x2="900" y2="374"/>
+    <text class="tick" x="200" y="265" text-anchor="middle">0</text><text class="tick" x="375" y="265" text-anchor="middle">3.5</text><text class="tick" x="550" y="265" text-anchor="middle">7</text><text class="tick" x="725" y="265" text-anchor="middle">10.5</text><text class="tick" x="900" y="265" text-anchor="middle">14</text>
+    <text class="codec" x="178" y="289" text-anchor="end">VP8</text><rect x="200" y="277" width="532.9" height="15" rx="2" fill="#4c78a8"/><text class="value" x="740" y="289">10.66</text>
+    <text class="codec" x="178" y="313" text-anchor="end">VP9</text><rect x="200" y="301" width="638.0" height="15" rx="2" fill="#f58518"/><text class="value" x="845" y="313">12.76</text>
+    <text class="codec" x="178" y="337" text-anchor="end">H.265</text><rect x="200" y="325" width="492.0" height="15" rx="2" fill="#54a24b"/><text class="value" x="699" y="337">9.84</text>
+    <text class="codec" x="178" y="361" text-anchor="end">AV1</text><rect x="200" y="349" width="548.9" height="15" rx="2" fill="#e45756"/><text class="value" x="756" y="361">10.98</text>
+    <line class="panel-line" x1="48" y1="383" x2="992" y2="383"/>
+  </g>
+
+  <g aria-label="VMAF score">
+    <text class="panel-title" x="48" y="411">VMAF (higher is better)</text>
+    <line class="grid" x1="200" y1="428" x2="200" y2="534"/><line class="grid" x1="375" y1="428" x2="375" y2="534"/><line class="grid" x1="550" y1="428" x2="550" y2="534"/><line class="grid" x1="725" y1="428" x2="725" y2="534"/><line class="grid" x1="900" y1="428" x2="900" y2="534"/>
+    <text class="tick" x="200" y="425" text-anchor="middle">0</text><text class="tick" x="375" y="425" text-anchor="middle">25</text><text class="tick" x="550" y="425" text-anchor="middle">50</text><text class="tick" x="725" y="425" text-anchor="middle">75</text><text class="tick" x="900" y="425" text-anchor="middle">100</text>
+    <text class="codec" x="178" y="449" text-anchor="end">VP8</text><rect x="200" y="437" width="523.9" height="15" rx="2" fill="#4c78a8"/><text class="value" x="731" y="449">74.84</text>
+    <text class="codec" x="178" y="473" text-anchor="end">VP9</text><rect x="200" y="461" width="626.7" height="15" rx="2" fill="#f58518"/><text class="value" x="834" y="473">89.53</text>
+    <text class="codec" x="178" y="497" text-anchor="end">H.265</text><rect x="200" y="485" width="623.8" height="15" rx="2" fill="#54a24b"/><text class="value" x="831" y="497">89.11</text>
+    <text class="codec" x="178" y="521" text-anchor="end">AV1</text><rect x="200" y="509" width="650.1" height="15" rx="2" fill="#e45756"/><text class="value" x="858" y="521">92.87</text>
+    <line class="panel-line" x1="48" y1="543" x2="992" y2="543"/>
+  </g>
+
+  <g aria-label="Actual average video bitrate in kilobits per second">
+    <text class="panel-title" x="48" y="571">Actual average video bitrate (kb/s; dashed line = 4,000 kb/s target)</text>
+    <line class="grid" x1="200" y1="588" x2="200" y2="660"/><line class="grid" x1="375" y1="588" x2="375" y2="660"/><line class="grid" x1="550" y1="588" x2="550" y2="660"/><line class="grid" x1="725" y1="588" x2="725" y2="660"/><line class="grid" x1="900" y1="588" x2="900" y2="660"/>
+    <text class="tick" x="200" y="585" text-anchor="middle">0</text><text class="tick" x="375" y="585" text-anchor="middle">1,375</text><text class="tick" x="550" y="585" text-anchor="middle">2,750</text><text class="tick" x="725" y="585" text-anchor="middle">4,125</text><text class="tick" x="900" y="585" text-anchor="middle">5,500</text>
+    <line class="target" x1="709.1" y1="588" x2="709.1" y2="660"/>
+    <text class="codec" x="178" y="609" text-anchor="end">VP8</text><rect x="200" y="597" width="542.0" height="12" rx="2" fill="#4c78a8"/><text class="value" x="750" y="608">4,260</text>
+    <text class="codec" x="178" y="627" text-anchor="end">VP9</text><rect x="200" y="615" width="648.3" height="12" rx="2" fill="#f58518"/><text class="value" x="856" y="626">5,101</text>
+    <text class="codec" x="178" y="645" text-anchor="end">H.265</text><rect x="200" y="633" width="499.3" height="12" rx="2" fill="#54a24b"/><text class="value" x="707" y="644">3,928</text>
+    <text class="codec" x="178" y="663" text-anchor="end">AV1</text><rect x="200" y="651" width="558.6" height="12" rx="2" fill="#e45756"/><text class="value" x="766" y="662">4,389</text>
+  </g>
+</svg>
