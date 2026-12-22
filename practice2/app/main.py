@@ -68,8 +68,7 @@ async def convert_video(
             status_code=422,
             detail="Output height must be 360, 480, 720, or 1080",
         )
-    conversion_args = (codec,) if height is None else (codec, height)
-    output = await _process_upload(file, convert_with_ffmpeg, *conversion_args)
+    output = await _process_upload(file, convert_with_ffmpeg, codec, height)
     extension, media_type = OUTPUTS[codec]
     return Response(
         content=output,

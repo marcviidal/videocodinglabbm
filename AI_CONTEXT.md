@@ -1,7 +1,5 @@
 # AI context
 
-Context for AI coding agents working on this repository. Read it before changing code. If it disagrees with the code, trust the code and report the difference.
-
 ## Project
 
 A FastAPI image and video processing service. P1 is "JPEG as a Service". S2 (MPEG-4 lab) adds video features to the same application: **new features are new endpoints**.
@@ -21,6 +19,7 @@ client -> api (FastAPI, port 8000) -> HTTP -> ffmpeg service (port 8001, Compose
 | `practice1/ffmpeg/server.py` | FFmpeg HTTP service, shared by image and video processing |
 | `practice1/ffmpeg/battle.py` | JPEG vs JPEG2000 size and metric comparison |
 | `practice1/s2/` | S2 documentation, prompts, evidence, evidence-collection script, video tests and an isolated histogram candidate (not the running route) |
+| `practice2/` | Separate P2 video-conversion API, FFmpeg worker, Compose setup, tests, and implementation log |
 | `compose.yaml` | Starts `api` and `ffmpeg`. `api` waits for the FFmpeg health check. |
 
 Color conversion, chroma and mini-JPEG for **images** run locally in the API.
@@ -31,6 +30,7 @@ Color conversion, chroma and mini-JPEG for **images** run locally in the API.
 - Follow PEP 8 and comment code so it is understandable.
 - Cite the source in a comment for any code copied from the internet.
 - Route handling goes in `app/main.py`, reusable operations in `services/`.
+- Keep P2 implementation under `practice2/`; its endpoint sends work through its own client and FFmpeg worker rather than modifying P1/S2.
 - Use NumPy for numerical work and Pillow for image loading and encoding. Apply EXIF transpose to uploaded images before processing.
 - Preserve existing API field names, response formats and parameter bounds.
   - Image resize returns PNG. Image chroma returns JPEG.
@@ -48,6 +48,7 @@ Color conversion, chroma and mini-JPEG for **images** run locally in the API.
 - Inside the FFmpeg service, pass `subprocess` argument lists, never a shell string.
 - Image resize streams through stdin/stdout. Battle uses a temporary directory per request and reads PSNR and SSIM from FFmpeg output.
 - S2 video processing also runs in this service. Read the existing video routes and client functions and follow their pattern.
+- P2 uses the same API/client/worker separation in its own Compose project. `POST /video/convert` accepts one `codec` (`vp8`, `vp9`, `h265`, or `av1`) per request.
 - Exception: `services/resize.py` has a direct file-based helper used by its unit test. It needs `ffmpeg` on `PATH`.
 
 ## Run and test
@@ -65,6 +66,7 @@ docker compose down
 - Swagger: <http://localhost:8000/docs>. Request examples: `practice1/README.md`.
 - P1 tests go in `practice1/tests/`, S2 tests in `practice1/s2/tests/`. Check that the pytest output includes both.
 - Without Docker: install `requirements.txt` and run `python -m pytest` from `practice1`.
+- P2 has its own Compose project: from the repository root, run `docker compose -f practice2/compose.yaml up --build -d`, then `docker compose -f practice2/compose.yaml run --rm api pytest -q`.
 - API unit tests use `TestClient` and monkeypatch the FFmpeg client.
 - Container integration tests run only when `FFMPEG_URL` is set and reachable (Compose sets it). A skipped test is not a passed test.
 
@@ -87,6 +89,13 @@ Optional: prompt golf, and extending the P1 GitHub Actions workflow to the S2 te
 
 Every exercise also needs its prompts or agent log in `PROMPTS.md` and proof that it works. Each is graded half on working and half on the log and verification. Delivery is a GitHub link shared in Aula Global.
 
+## P2 requirements
+
+- Keep P2 code, tests, Compose configuration, and documentation in `practice2/`.
+- `POST /video/convert?codec=vp8|vp9|h265|av1` converts one uploaded video to the selected codec.
+- VP8/VP9 return WebM; H.265/AV1 return MP4. Preserve optional audio using a codec supported by the output container.
+- Validate the actual output with ffprobe and keep P2 changes separate from P1 and S2.
+
 ## Agent workflow
 
 1. Read this file and the relevant code. Check what already exists before adding anything.
@@ -98,7 +107,6 @@ Every exercise also needs its prompts or agent log in `PROMPTS.md` and proof tha
 
 ## Rules
 
-- **Do not write or rewrite the Ex 9 explanation paragraph.** The student writes it without AI.
 - Do not commit or push without permission.
 - Ask before adding a dependency.
 - Do not invent requirements. Report ambiguous ones.

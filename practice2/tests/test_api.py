@@ -25,8 +25,8 @@ def client():
 def test_convert_video_response(client, monkeypatch, codec, media_type, extension):
     calls = []
 
-    def convert(video, selected_codec):
-        calls.append((video, selected_codec))
+    def convert(video, selected_codec, height):
+        calls.append((video, selected_codec, height))
         return b"encoded-video"
 
     monkeypatch.setattr(main, "convert_with_ffmpeg", convert)
@@ -41,7 +41,7 @@ def test_convert_video_response(client, monkeypatch, codec, media_type, extensio
     assert response.headers["content-disposition"] == (
         f'attachment; filename="converted-{codec}.{extension}"'
     )
-    assert calls == [(b"source-video", codec)]
+    assert calls == [(b"source-video", codec, None)]
 
 
 def test_convert_video_accepts_output_height(client, monkeypatch):
@@ -89,7 +89,7 @@ def test_unsupported_codec_is_rejected(client):
 
 
 def test_invalid_video_from_worker_is_rejected(client, monkeypatch):
-    def convert(_video, _codec):
+    def convert(_video, _codec, _height):
         raise ValueError("Input is not a readable video")
 
     monkeypatch.setattr(main, "convert_with_ffmpeg", convert)
@@ -102,7 +102,7 @@ def test_invalid_video_from_worker_is_rejected(client, monkeypatch):
 
 
 def test_worker_failure_returns_bad_gateway(client, monkeypatch):
-    def convert(_video, _codec):
+    def convert(_video, _codec, _height):
         raise FFmpegError("FFmpeg worker unavailable")
 
     monkeypatch.setattr(main, "convert_with_ffmpeg", convert)

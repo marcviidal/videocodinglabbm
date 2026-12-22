@@ -260,6 +260,28 @@ def transcode_ladder(video: bytes) -> bytes:
         return archive.getvalue()
 
 
+def _write_hls_master_playlist(root: Path, has_audio: bool) -> None:
+    master_lines = ["#EXTM3U", "#EXT-X-VERSION:3", "#EXT-X-INDEPENDENT-SEGMENTS"]
+    codecs = "avc1.64002a,mp4a.40.2" if has_audio else "avc1.64002a"
+    audio_bitrate = 128 if has_audio else 0
+    for name, width, height, bitrate in ENCODING_LADDER:
+        peak_bandwidth = int((bitrate * 1.2 + audio_bitrate) * 1000 * 1.05)
+        master_lines.extend(
+            [
+                (
+                    f'#EXT-X-STREAM-INF:BANDWIDTH={peak_bandwidth},'
+                    f'RESOLUTION={width}x{height},'
+                    f'CODECS="{codecs}"'
+                ),
+                f"{name}/index.m3u8",
+            ]
+        )
+    (root / "master.m3u8").write_text(
+        "\n".join(master_lines) + "\n",
+        encoding="utf-8",
+    )
+
+
 def transcode_hls_ladder(video: bytes) -> bytes:
     if not video:
         raise ValueError("Empty video")
@@ -321,31 +343,7 @@ def transcode_hls_ladder(video: bytes) -> bytes:
                 encoding="utf-8",
             )
 
-        master_lines = ["#EXTM3U", "#EXT-X-VERSION:3", "#EXT-X-INDEPENDENT-SEGMENTS"]
-        codecs = (
-            "avc1.64002a,mp4a.40.2"
-            if video_info.has_audio
-            else "avc1.64002a"
-        )
-        audio_bitrate = 128 if video_info.has_audio else 0
-        for name, width, height, bitrate in ENCODING_LADDER:
-            peak_bandwidth = int(
-                (bitrate * 1.2 + audio_bitrate) * 1000 * 1.05
-            )
-            master_lines.extend(
-                [
-                    (
-                        f'#EXT-X-STREAM-INF:BANDWIDTH={peak_bandwidth},'
-                        f'RESOLUTION={width}x{height},'
-                        f'CODECS="{codecs}"'
-                    ),
-                    f"{name}/index.m3u8",
-                ]
-            )
-        (root / "master.m3u8").write_text(
-            "\n".join(master_lines) + "\n",
-            encoding="utf-8",
-        )
+        _write_hls_master_playlist(root, video_info.has_audio)
 
         archive = io.BytesIO()
         with zipfile.ZipFile(archive, "w", zipfile.ZIP_DEFLATED) as zipped:
