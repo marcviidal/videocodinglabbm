@@ -61,3 +61,13 @@ docker compose run api pytest --cov=app --cov=services --cov-report=term-missing
 ```
 
 The tests use FastAPI's `TestClient` and exercise the FFmpeg service when Compose supplies `FFMPEG_URL`.
+
+## S2 video lab
+
+S2-specific lab notes, prompts, evidence, the evidence-collection script,
+video tests, and an isolated histogram candidate are grouped under
+[`s2/`](s2/). Start Compose from this directory as usual; the S2 routes are
+integrated into the same API and FFmpeg service as the P1 image routes. The
+route and worker integration remains in `app/main.py`,
+`services/ffmpeg_client.py`, and `ffmpeg/`. See
+[`s2/S2_LAB.md`](s2/S2_LAB.md) for the video endpoints and evidence workflow.

@@ -1,8 +1,9 @@
 # S2 · MPEG-4 Lab — agent log
 
-The shared request was to follow AI_CONTEXT.md and implement the attached
-S2 lab. Descriptions summarize the slides. Logs record the work performed
-in this session. The broader conversation is recorded in PROMPTS.md.
+The shared request was to follow [AI_CONTEXT.md](../../AI_CONTEXT.md) and
+implement the attached S2 lab. Descriptions summarize the slides. Logs record
+the work performed in this session. The broader conversation is recorded in
+[the P1 prompt log](../PROMPTS.md).
 
 ## Exercise 1 — Project context
 
@@ -74,7 +75,7 @@ Record the first command and what needed correction.
 
 **Agent log** — The first command used -flags2 +export_mvs and
 -vf codecview=mv=pf+bf+bb:block=1. The BBB output lacked visible block
-boundaries. 
+boundaries.
 
 Initial error —  -export_side_data +venc_params missing to show the grid.
 
@@ -91,7 +92,7 @@ video through Compose and extracted the screenshot at 12 seconds.
 ## Exercise 9 — GOP explorer
 
 **Description** — Return frame types and sizes. Compare different -g
-and -bf settings. 
+and -bf settings.
 
 
 **Agent log** — Added the GOP encoder and ffprobe frame reader. Encoded
@@ -107,4 +108,4 @@ functionality, lines of code, passing tests and repair time.
 
 **Agent log** — Local pytest reported 43 passed and 2 skipped.
 Compose pytest reported 36 passed and 9 skipped. All video routes
-were exercised with BBB through Compose. 
+were exercised with BBB through Compose.

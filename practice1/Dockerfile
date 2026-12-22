@@ -13,6 +13,7 @@ COPY app/ ./app/
 COPY services/ ./services/
 COPY ffmpeg/video.py ./ffmpeg/video.py
 COPY tests/ ./tests/
+COPY s2/tests/ ./s2/tests/
 COPY pytest.ini .
 
 # Document the port the API uses

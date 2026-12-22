@@ -1,0 +1,2409 @@
+{
+  "frames": [
+    {
+      "type": "I",
+      "size_bytes": 750,
+      "timestamp": 0.0
+    },
+    {
+      "type": "P",
+      "size_bytes": 24,
+      "timestamp": 0.041667
+    },
+    {
+      "type": "P",
+      "size_bytes": 28,
+      "timestamp": 0.083333
+    },
+    {
+      "type": "P",
+      "size_bytes": 121,
+      "timestamp": 0.125
+    },
+    {
+      "type": "P",
+      "size_bytes": 202,
+      "timestamp": 0.166667
+    },
+    {
+      "type": "P",
+      "size_bytes": 195,
+      "timestamp": 0.208333
+    },
+    {
+      "type": "P",
+      "size_bytes": 583,
+      "timestamp": 0.25
+    },
+    {
+      "type": "P",
+      "size_bytes": 522,
+      "timestamp": 0.291667
+    },
+    {
+      "type": "P",
+      "size_bytes": 682,
+      "timestamp": 0.333333
+    },
+    {
+      "type": "P",
+      "size_bytes": 849,
+      "timestamp": 0.375
+    },
+    {
+      "type": "P",
+      "size_bytes": 1261,
+      "timestamp": 0.416667
+    },
+    {
+      "type": "P",
+      "size_bytes": 961,
+      "timestamp": 0.458333
+    },
+    {
+      "type": "I",
+      "size_bytes": 2910,
+      "timestamp": 0.5
+    },
+    {
+      "type": "P",
+      "size_bytes": 1034,
+      "timestamp": 0.541667
+    },
+    {
+      "type": "P",
+      "size_bytes": 1334,
+      "timestamp": 0.583333
+    },
+    {
+      "type": "P",
+      "size_bytes": 1293,
+      "timestamp": 0.625
+    },
+    {
+      "type": "P",
+      "size_bytes": 1590,
+      "timestamp": 0.666667
+    },
+    {
+      "type": "P",
+      "size_bytes": 1786,
+      "timestamp": 0.708333
+    },
+    {
+      "type": "P",
+      "size_bytes": 1745,
+      "timestamp": 0.75
+    },
+    {
+      "type": "P",
+      "size_bytes": 1757,
+      "timestamp": 0.791667
+    },
+    {
+      "type": "P",
+      "size_bytes": 1927,
+      "timestamp": 0.833333
+    },
+    {
+      "type": "P",
+      "size_bytes": 1621,
+      "timestamp": 0.875
+    },
+    {
+      "type": "P",
+      "size_bytes": 2008,
+      "timestamp": 0.916667
+    },
+    {
+      "type": "P",
+      "size_bytes": 2409,
+      "timestamp": 0.958333
+    },
+    {
+      "type": "I",
+      "size_bytes": 9171,
+      "timestamp": 1.0
+    },
+    {
+      "type": "P",
+      "size_bytes": 2095,
+      "timestamp": 1.041667
+    },
+    {
+      "type": "P",
+      "size_bytes": 2033,
+      "timestamp": 1.083333
+    },
+    {
+      "type": "P",
+      "size_bytes": 2147,
+      "timestamp": 1.125
+    },
+    {
+      "type": "P",
+      "size_bytes": 2874,
+      "timestamp": 1.166667
+    },
+    {
+      "type": "P",
+      "size_bytes": 2518,
+      "timestamp": 1.208333
+    },
+    {
+      "type": "P",
+      "size_bytes": 2921,
+      "timestamp": 1.25
+    },
+    {
+      "type": "P",
+      "size_bytes": 2608,
+      "timestamp": 1.291667
+    },
+    {
+      "type": "P",
+      "size_bytes": 3013,
+      "timestamp": 1.333333
+    },
+    {
+      "type": "P",
+      "size_bytes": 2717,
+      "timestamp": 1.375
+    },
+    {
+      "type": "P",
+      "size_bytes": 3183,
+      "timestamp": 1.416667
+    },
+    {
+      "type": "P",
+      "size_bytes": 3188,
+      "timestamp": 1.458333
+    },
+    {
+      "type": "I",
+      "size_bytes": 15242,
+      "timestamp": 1.5
+    },
+    {
+      "type": "P",
+      "size_bytes": 2687,
+      "timestamp": 1.541667
+    },
+    {
+      "type": "P",
+      "size_bytes": 3685,
+      "timestamp": 1.583333
+    },
+    {
+      "type": "P",
+      "size_bytes": 3248,
+      "timestamp": 1.625
+    },
+    {
+      "type": "P",
+      "size_bytes": 4107,
+      "timestamp": 1.666667
+    },
+    {
+      "type": "P",
+      "size_bytes": 3213,
+      "timestamp": 1.708333
+    },
+    {
+      "type": "P",
+      "size_bytes": 4958,
+      "timestamp": 1.75
+    },
+    {
+      "type": "P",
+      "size_bytes": 3330,
+      "timestamp": 1.791667
+    },
+    {
+      "type": "P",
+      "size_bytes": 4621,
+      "timestamp": 1.833333
+    },
+    {
+      "type": "P",
+      "size_bytes": 3827,
+      "timestamp": 1.875
+    },
+    {
+      "type": "P",
+      "size_bytes": 4254,
+      "timestamp": 1.916667
+    },
+    {
+      "type": "P",
+      "size_bytes": 4642,
+      "timestamp": 1.958333
+    },
+    {
+      "type": "I",
+      "size_bytes": 22001,
+      "timestamp": 2.0
+    },
+    {
+      "type": "P",
+      "size_bytes": 3287,
+      "timestamp": 2.041667
+    },
+    {
+      "type": "P",
+      "size_bytes": 4848,
+      "timestamp": 2.083333
+    },
+    {
+      "type": "P",
+      "size_bytes": 3244,
+      "timestamp": 2.125
+    },
+    {
+      "type": "P",
+      "size_bytes": 2998,
+      "timestamp": 2.166667
+    },
+    {
+      "type": "P",
+      "size_bytes": 3103,
+      "timestamp": 2.208333
+    },
+    {
+      "type": "P",
+      "size_bytes": 3213,
+      "timestamp": 2.25
+    },
+    {
+      "type": "P",
+      "size_bytes": 3174,
+      "timestamp": 2.291667
+    },
+    {
+      "type": "P",
+      "size_bytes": 3080,
+      "timestamp": 2.333333
+    },
+    {
+      "type": "P",
+      "size_bytes": 3191,
+      "timestamp": 2.375
+    },
+    {
+      "type": "P",
+      "size_bytes": 3596,
+      "timestamp": 2.416667
+    },
+    {
+      "type": "P",
+      "size_bytes": 3204,
+      "timestamp": 2.458333
+    },
+    {
+      "type": "I",
+      "size_bytes": 25471,
+      "timestamp": 2.5
+    },
+    {
+      "type": "P",
+      "size_bytes": 1677,
+      "timestamp": 2.541667
+    },
+    {
+      "type": "P",
+      "size_bytes": 2407,
+      "timestamp": 2.583333
+    },
+    {
+      "type": "P",
+      "size_bytes": 2622,
+      "timestamp": 2.625
+    },
+    {
+      "type": "P",
+      "size_bytes": 2859,
+      "timestamp": 2.666667
+    },
+    {
+      "type": "P",
+      "size_bytes": 3114,
+      "timestamp": 2.708333
+    },
+    {
+      "type": "P",
+      "size_bytes": 3107,
+      "timestamp": 2.75
+    },
+    {
+      "type": "P",
+      "size_bytes": 3204,
+      "timestamp": 2.791667
+    },
+    {
+      "type": "P",
+      "size_bytes": 2830,
+      "timestamp": 2.833333
+    },
+    {
+      "type": "P",
+      "size_bytes": 3038,
+      "timestamp": 2.875
+    },
+    {
+      "type": "P",
+      "size_bytes": 3196,
+      "timestamp": 2.916667
+    },
+    {
+      "type": "P",
+      "size_bytes": 2939,
+      "timestamp": 2.958333
+    },
+    {
+      "type": "I",
+      "size_bytes": 29161,
+      "timestamp": 3.0
+    },
+    {
+      "type": "P",
+      "size_bytes": 1506,
+      "timestamp": 3.041667
+    },
+    {
+      "type": "P",
+      "size_bytes": 2310,
+      "timestamp": 3.083333
+    },
+    {
+      "type": "P",
+      "size_bytes": 2815,
+      "timestamp": 3.125
+    },
+    {
+      "type": "P",
+      "size_bytes": 3253,
+      "timestamp": 3.166667
+    },
+    {
+      "type": "P",
+      "size_bytes": 3220,
+      "timestamp": 3.208333
+    },
+    {
+      "type": "P",
+      "size_bytes": 3782,
+      "timestamp": 3.25
+    },
+    {
+      "type": "P",
+      "size_bytes": 3593,
+      "timestamp": 3.291667
+    },
+    {
+      "type": "P",
+      "size_bytes": 4067,
+      "timestamp": 3.333333
+    },
+    {
+      "type": "P",
+      "size_bytes": 3749,
+      "timestamp": 3.375
+    },
+    {
+      "type": "P",
+      "size_bytes": 4294,
+      "timestamp": 3.416667
+    },
+    {
+      "type": "P",
+      "size_bytes": 3867,
+      "timestamp": 3.458333
+    },
+    {
+      "type": "I",
+      "size_bytes": 32176,
+      "timestamp": 3.5
+    },
+    {
+      "type": "P",
+      "size_bytes": 2042,
+      "timestamp": 3.541667
+    },
+    {
+      "type": "P",
+      "size_bytes": 2996,
+      "timestamp": 3.583333
+    },
+    {
+      "type": "P",
+      "size_bytes": 3792,
+      "timestamp": 3.625
+    },
+    {
+      "type": "P",
+      "size_bytes": 4474,
+      "timestamp": 3.666667
+    },
+    {
+      "type": "P",
+      "size_bytes": 4125,
+      "timestamp": 3.708333
+    },
+    {
+      "type": "P",
+      "size_bytes": 4473,
+      "timestamp": 3.75
+    },
+    {
+      "type": "P",
+      "size_bytes": 4604,
+      "timestamp": 3.791667
+    },
+    {
+      "type": "P",
+      "size_bytes": 4498,
+      "timestamp": 3.833333
+    },
+    {
+      "type": "P",
+      "size_bytes": 4555,
+      "timestamp": 3.875
+    },
+    {
+      "type": "P",
+      "size_bytes": 4523,
+      "timestamp": 3.916667
+    },
+    {
+      "type": "P",
+      "size_bytes": 4719,
+      "timestamp": 3.958333
+    },
+    {
+      "type": "I",
+      "size_bytes": 40208,
+      "timestamp": 4.0
+    },
+    {
+      "type": "P",
+      "size_bytes": 2060,
+      "timestamp": 4.041667
+    },
+    {
+      "type": "P",
+      "size_bytes": 2570,
+      "timestamp": 4.083333
+    },
+    {
+      "type": "P",
+      "size_bytes": 3561,
+      "timestamp": 4.125
+    },
+    {
+      "type": "P",
+      "size_bytes": 4343,
+      "timestamp": 4.166667
+    },
+    {
+      "type": "P",
+      "size_bytes": 4383,
+      "timestamp": 4.208333
+    },
+    {
+      "type": "P",
+      "size_bytes": 4274,
+      "timestamp": 4.25
+    },
+    {
+      "type": "P",
+      "size_bytes": 4515,
+      "timestamp": 4.291667
+    },
+    {
+      "type": "P",
+      "size_bytes": 5223,
+      "timestamp": 4.333333
+    },
+    {
+      "type": "P",
+      "size_bytes": 4710,
+      "timestamp": 4.375
+    },
+    {
+      "type": "P",
+      "size_bytes": 5479,
+      "timestamp": 4.416667
+    },
+    {
+      "type": "P",
+      "size_bytes": 4408,
+      "timestamp": 4.458333
+    },
+    {
+      "type": "I",
+      "size_bytes": 44446,
+      "timestamp": 4.5
+    },
+    {
+      "type": "P",
+      "size_bytes": 2279,
+      "timestamp": 4.541667
+    },
+    {
+      "type": "P",
+      "size_bytes": 3268,
+      "timestamp": 4.583333
+    },
+    {
+      "type": "P",
+      "size_bytes": 3699,
+      "timestamp": 4.625
+    },
+    {
+      "type": "P",
+      "size_bytes": 5043,
+      "timestamp": 4.666667
+    },
+    {
+      "type": "P",
+      "size_bytes": 4838,
+      "timestamp": 4.708333
+    },
+    {
+      "type": "P",
+      "size_bytes": 5302,
+      "timestamp": 4.75
+    },
+    {
+      "type": "P",
+      "size_bytes": 5104,
+      "timestamp": 4.791667
+    },
+    {
+      "type": "P",
+      "size_bytes": 5747,
+      "timestamp": 4.833333
+    },
+    {
+      "type": "P",
+      "size_bytes": 4814,
+      "timestamp": 4.875
+    },
+    {
+      "type": "P",
+      "size_bytes": 5790,
+      "timestamp": 4.916667
+    },
+    {
+      "type": "P",
+      "size_bytes": 4839,
+      "timestamp": 4.958333
+    },
+    {
+      "type": "I",
+      "size_bytes": 53584,
+      "timestamp": 5.0
+    },
+    {
+      "type": "P",
+      "size_bytes": 1870,
+      "timestamp": 5.041667
+    },
+    {
+      "type": "P",
+      "size_bytes": 2444,
+      "timestamp": 5.083333
+    },
+    {
+      "type": "P",
+      "size_bytes": 3138,
+      "timestamp": 5.125
+    },
+    {
+      "type": "P",
+      "size_bytes": 4188,
+      "timestamp": 5.166667
+    },
+    {
+      "type": "P",
+      "size_bytes": 3725,
+      "timestamp": 5.208333
+    },
+    {
+      "type": "P",
+      "size_bytes": 4723,
+      "timestamp": 5.25
+    },
+    {
+      "type": "P",
+      "size_bytes": 3337,
+      "timestamp": 5.291667
+    },
+    {
+      "type": "P",
+      "size_bytes": 5168,
+      "timestamp": 5.333333
+    },
+    {
+      "type": "P",
+      "size_bytes": 3810,
+      "timestamp": 5.375
+    },
+    {
+      "type": "P",
+      "size_bytes": 5416,
+      "timestamp": 5.416667
+    },
+    {
+      "type": "P",
+      "size_bytes": 3569,
+      "timestamp": 5.458333
+    },
+    {
+      "type": "I",
+      "size_bytes": 54673,
+      "timestamp": 5.5
+    },
+    {
+      "type": "P",
+      "size_bytes": 1834,
+      "timestamp": 5.541667
+    },
+    {
+      "type": "P",
+      "size_bytes": 3436,
+      "timestamp": 5.583333
+    },
+    {
+      "type": "P",
+      "size_bytes": 2822,
+      "timestamp": 5.625
+    },
+    {
+      "type": "P",
+      "size_bytes": 4825,
+      "timestamp": 5.666667
+    },
+    {
+      "type": "P",
+      "size_bytes": 3288,
+      "timestamp": 5.708333
+    },
+    {
+      "type": "P",
+      "size_bytes": 5500,
+      "timestamp": 5.75
+    },
+    {
+      "type": "P",
+      "size_bytes": 3289,
+      "timestamp": 5.791667
+    },
+    {
+      "type": "P",
+      "size_bytes": 5394,
+      "timestamp": 5.833333
+    },
+    {
+      "type": "P",
+      "size_bytes": 3338,
+      "timestamp": 5.875
+    },
+    {
+      "type": "P",
+      "size_bytes": 5616,
+      "timestamp": 5.916667
+    },
+    {
+      "type": "P",
+      "size_bytes": 2832,
+      "timestamp": 5.958333
+    },
+    {
+      "type": "I",
+      "size_bytes": 64917,
+      "timestamp": 6.0
+    },
+    {
+      "type": "P",
+      "size_bytes": 1246,
+      "timestamp": 6.041667
+    },
+    {
+      "type": "P",
+      "size_bytes": 2575,
+      "timestamp": 6.083333
+    },
+    {
+      "type": "P",
+      "size_bytes": 2266,
+      "timestamp": 6.125
+    },
+    {
+      "type": "P",
+      "size_bytes": 4164,
+      "timestamp": 6.166667
+    },
+    {
+      "type": "P",
+      "size_bytes": 3012,
+      "timestamp": 6.208333
+    },
+    {
+      "type": "P",
+      "size_bytes": 4617,
+      "timestamp": 6.25
+    },
+    {
+      "type": "P",
+      "size_bytes": 3862,
+      "timestamp": 6.291667
+    },
+    {
+      "type": "P",
+      "size_bytes": 5358,
+      "timestamp": 6.333333
+    },
+    {
+      "type": "P",
+      "size_bytes": 4050,
+      "timestamp": 6.375
+    },
+    {
+      "type": "P",
+      "size_bytes": 5845,
+      "timestamp": 6.416667
+    },
+    {
+      "type": "P",
+      "size_bytes": 4385,
+      "timestamp": 6.458333
+    },
+    {
+      "type": "I",
+      "size_bytes": 67513,
+      "timestamp": 6.5
+    },
+    {
+      "type": "P",
+      "size_bytes": 1339,
+      "timestamp": 6.541667
+    },
+    {
+      "type": "P",
+      "size_bytes": 2754,
+      "timestamp": 6.583333
+    },
+    {
+      "type": "P",
+      "size_bytes": 2834,
+      "timestamp": 6.625
+    },
+    {
+      "type": "P",
+      "size_bytes": 4320,
+      "timestamp": 6.666667
+    },
+    {
+      "type": "P",
+      "size_bytes": 3728,
+      "timestamp": 6.708333
+    },
+    {
+      "type": "P",
+      "size_bytes": 4337,
+      "timestamp": 6.75
+    },
+    {
+      "type": "P",
+      "size_bytes": 3905,
+      "timestamp": 6.791667
+    },
+    {
+      "type": "P",
+      "size_bytes": 4473,
+      "timestamp": 6.833333
+    },
+    {
+      "type": "P",
+      "size_bytes": 3403,
+      "timestamp": 6.875
+    },
+    {
+      "type": "P",
+      "size_bytes": 3842,
+      "timestamp": 6.916667
+    },
+    {
+      "type": "P",
+      "size_bytes": 2377,
+      "timestamp": 6.958333
+    },
+    {
+      "type": "I",
+      "size_bytes": 72289,
+      "timestamp": 7.0
+    },
+    {
+      "type": "P",
+      "size_bytes": 1106,
+      "timestamp": 7.041667
+    },
+    {
+      "type": "P",
+      "size_bytes": 1739,
+      "timestamp": 7.083333
+    },
+    {
+      "type": "P",
+      "size_bytes": 2081,
+      "timestamp": 7.125
+    },
+    {
+      "type": "P",
+      "size_bytes": 3083,
+      "timestamp": 7.166667
+    },
+    {
+      "type": "P",
+      "size_bytes": 2406,
+      "timestamp": 7.208333
+    },
+    {
+      "type": "P",
+      "size_bytes": 4447,
+      "timestamp": 7.25
+    },
+    {
+      "type": "P",
+      "size_bytes": 3046,
+      "timestamp": 7.291667
+    },
+    {
+      "type": "P",
+      "size_bytes": 5062,
+      "timestamp": 7.333333
+    },
+    {
+      "type": "P",
+      "size_bytes": 3422,
+      "timestamp": 7.375
+    },
+    {
+      "type": "P",
+      "size_bytes": 5064,
+      "timestamp": 7.416667
+    },
+    {
+      "type": "P",
+      "size_bytes": 3640,
+      "timestamp": 7.458333
+    },
+    {
+      "type": "I",
+      "size_bytes": 66679,
+      "timestamp": 7.5
+    },
+    {
+      "type": "P",
+      "size_bytes": 2061,
+      "timestamp": 7.541667
+    },
+    {
+      "type": "P",
+      "size_bytes": 3378,
+      "timestamp": 7.583333
+    },
+    {
+      "type": "P",
+      "size_bytes": 3149,
+      "timestamp": 7.625
+    },
+    {
+      "type": "P",
+      "size_bytes": 4966,
+      "timestamp": 7.666667
+    },
+    {
+      "type": "P",
+      "size_bytes": 3444,
+      "timestamp": 7.708333
+    },
+    {
+      "type": "P",
+      "size_bytes": 5340,
+      "timestamp": 7.75
+    },
+    {
+      "type": "P",
+      "size_bytes": 4258,
+      "timestamp": 7.791667
+    },
+    {
+      "type": "P",
+      "size_bytes": 5669,
+      "timestamp": 7.833333
+    },
+    {
+      "type": "P",
+      "size_bytes": 4231,
+      "timestamp": 7.875
+    },
+    {
+      "type": "P",
+      "size_bytes": 5879,
+      "timestamp": 7.916667
+    },
+    {
+      "type": "P",
+      "size_bytes": 3927,
+      "timestamp": 7.958333
+    },
+    {
+      "type": "I",
+      "size_bytes": 78660,
+      "timestamp": 8.0
+    },
+    {
+      "type": "P",
+      "size_bytes": 1922,
+      "timestamp": 8.041667
+    },
+    {
+      "type": "P",
+      "size_bytes": 2930,
+      "timestamp": 8.083333
+    },
+    {
+      "type": "P",
+      "size_bytes": 3171,
+      "timestamp": 8.125
+    },
+    {
+      "type": "P",
+      "size_bytes": 5003,
+      "timestamp": 8.166667
+    },
+    {
+      "type": "P",
+      "size_bytes": 4085,
+      "timestamp": 8.208333
+    },
+    {
+      "type": "P",
+      "size_bytes": 5761,
+      "timestamp": 8.25
+    },
+    {
+      "type": "P",
+      "size_bytes": 6168,
+      "timestamp": 8.291667
+    },
+    {
+      "type": "P",
+      "size_bytes": 7318,
+      "timestamp": 8.333333
+    },
+    {
+      "type": "P",
+      "size_bytes": 6375,
+      "timestamp": 8.375
+    },
+    {
+      "type": "P",
+      "size_bytes": 7917,
+      "timestamp": 8.416667
+    },
+    {
+      "type": "P",
+      "size_bytes": 6823,
+      "timestamp": 8.458333
+    },
+    {
+      "type": "I",
+      "size_bytes": 83700,
+      "timestamp": 8.5
+    },
+    {
+      "type": "P",
+      "size_bytes": 4330,
+      "timestamp": 8.541667
+    },
+    {
+      "type": "P",
+      "size_bytes": 3525,
+      "timestamp": 8.583333
+    },
+    {
+      "type": "P",
+      "size_bytes": 4965,
+      "timestamp": 8.625
+    },
+    {
+      "type": "P",
+      "size_bytes": 5035,
+      "timestamp": 8.666667
+    },
+    {
+      "type": "P",
+      "size_bytes": 6176,
+      "timestamp": 8.708333
+    },
+    {
+      "type": "P",
+      "size_bytes": 5287,
+      "timestamp": 8.75
+    },
+    {
+      "type": "P",
+      "size_bytes": 5482,
+      "timestamp": 8.791667
+    },
+    {
+      "type": "P",
+      "size_bytes": 5176,
+      "timestamp": 8.833333
+    },
+    {
+      "type": "P",
+      "size_bytes": 4546,
+      "timestamp": 8.875
+    },
+    {
+      "type": "P",
+      "size_bytes": 4992,
+      "timestamp": 8.916667
+    },
+    {
+      "type": "P",
+      "size_bytes": 3770,
+      "timestamp": 8.958333
+    },
+    {
+      "type": "I",
+      "size_bytes": 89343,
+      "timestamp": 9.0
+    },
+    {
+      "type": "P",
+      "size_bytes": 2509,
+      "timestamp": 9.041667
+    },
+    {
+      "type": "P",
+      "size_bytes": 2654,
+      "timestamp": 9.083333
+    },
+    {
+      "type": "P",
+      "size_bytes": 3959,
+      "timestamp": 9.125
+    },
+    {
+      "type": "P",
+      "size_bytes": 4566,
+      "timestamp": 9.166667
+    },
+    {
+      "type": "P",
+      "size_bytes": 4362,
+      "timestamp": 9.208333
+    },
+    {
+      "type": "P",
+      "size_bytes": 5842,
+      "timestamp": 9.25
+    },
+    {
+      "type": "P",
+      "size_bytes": 4735,
+      "timestamp": 9.291667
+    },
+    {
+      "type": "P",
+      "size_bytes": 6408,
+      "timestamp": 9.333333
+    },
+    {
+      "type": "P",
+      "size_bytes": 5336,
+      "timestamp": 9.375
+    },
+    {
+      "type": "P",
+      "size_bytes": 7103,
+      "timestamp": 9.416667
+    },
+    {
+      "type": "P",
+      "size_bytes": 6341,
+      "timestamp": 9.458333
+    },
+    {
+      "type": "I",
+      "size_bytes": 86971,
+      "timestamp": 9.5
+    },
+    {
+      "type": "P",
+      "size_bytes": 3310,
+      "timestamp": 9.541667
+    },
+    {
+      "type": "P",
+      "size_bytes": 4753,
+      "timestamp": 9.583333
+    },
+    {
+      "type": "P",
+      "size_bytes": 4805,
+      "timestamp": 9.625
+    },
+    {
+      "type": "P",
+      "size_bytes": 6603,
+      "timestamp": 9.666667
+    },
+    {
+      "type": "P",
+      "size_bytes": 6736,
+      "timestamp": 9.708333
+    },
+    {
+      "type": "P",
+      "size_bytes": 6593,
+      "timestamp": 9.75
+    },
+    {
+      "type": "P",
+      "size_bytes": 6219,
+      "timestamp": 9.791667
+    },
+    {
+      "type": "P",
+      "size_bytes": 7823,
+      "timestamp": 9.833333
+    },
+    {
+      "type": "P",
+      "size_bytes": 6512,
+      "timestamp": 9.875
+    },
+    {
+      "type": "P",
+      "size_bytes": 7615,
+      "timestamp": 9.916667
+    },
+    {
+      "type": "P",
+      "size_bytes": 4503,
+      "timestamp": 9.958333
+    },
+    {
+      "type": "I",
+      "size_bytes": 95759,
+      "timestamp": 10.0
+    },
+    {
+      "type": "P",
+      "size_bytes": 2405,
+      "timestamp": 10.041667
+    },
+    {
+      "type": "P",
+      "size_bytes": 4199,
+      "timestamp": 10.083333
+    },
+    {
+      "type": "P",
+      "size_bytes": 3896,
+      "timestamp": 10.125
+    },
+    {
+      "type": "P",
+      "size_bytes": 4456,
+      "timestamp": 10.166667
+    },
+    {
+      "type": "P",
+      "size_bytes": 4668,
+      "timestamp": 10.208333
+    },
+    {
+      "type": "P",
+      "size_bytes": 5917,
+      "timestamp": 10.25
+    },
+    {
+      "type": "P",
+      "size_bytes": 5623,
+      "timestamp": 10.291667
+    },
+    {
+      "type": "P",
+      "size_bytes": 6879,
+      "timestamp": 10.333333
+    },
+    {
+      "type": "P",
+      "size_bytes": 6498,
+      "timestamp": 10.375
+    },
+    {
+      "type": "P",
+      "size_bytes": 7730,
+      "timestamp": 10.416667
+    },
+    {
+      "type": "P",
+      "size_bytes": 6346,
+      "timestamp": 10.458333
+    },
+    {
+      "type": "I",
+      "size_bytes": 91872,
+      "timestamp": 10.5
+    },
+    {
+      "type": "P",
+      "size_bytes": 3192,
+      "timestamp": 10.541667
+    },
+    {
+      "type": "P",
+      "size_bytes": 4176,
+      "timestamp": 10.583333
+    },
+    {
+      "type": "P",
+      "size_bytes": 4077,
+      "timestamp": 10.625
+    },
+    {
+      "type": "P",
+      "size_bytes": 5518,
+      "timestamp": 10.666667
+    },
+    {
+      "type": "P",
+      "size_bytes": 4290,
+      "timestamp": 10.708333
+    },
+    {
+      "type": "P",
+      "size_bytes": 5614,
+      "timestamp": 10.75
+    },
+    {
+      "type": "P",
+      "size_bytes": 4149,
+      "timestamp": 10.791667
+    },
+    {
+      "type": "P",
+      "size_bytes": 6441,
+      "timestamp": 10.833333
+    },
+    {
+      "type": "P",
+      "size_bytes": 4583,
+      "timestamp": 10.875
+    },
+    {
+      "type": "P",
+      "size_bytes": 7334,
+      "timestamp": 10.916667
+    },
+    {
+      "type": "P",
+      "size_bytes": 3360,
+      "timestamp": 10.958333
+    },
+    {
+      "type": "I",
+      "size_bytes": 102205,
+      "timestamp": 11.0
+    },
+    {
+      "type": "P",
+      "size_bytes": 1400,
+      "timestamp": 11.041667
+    },
+    {
+      "type": "P",
+      "size_bytes": 3746,
+      "timestamp": 11.083333
+    },
+    {
+      "type": "P",
+      "size_bytes": 3099,
+      "timestamp": 11.125
+    },
+    {
+      "type": "P",
+      "size_bytes": 5133,
+      "timestamp": 11.166667
+    },
+    {
+      "type": "P",
+      "size_bytes": 4430,
+      "timestamp": 11.208333
+    },
+    {
+      "type": "P",
+      "size_bytes": 6140,
+      "timestamp": 11.25
+    },
+    {
+      "type": "P",
+      "size_bytes": 4576,
+      "timestamp": 11.291667
+    },
+    {
+      "type": "P",
+      "size_bytes": 6261,
+      "timestamp": 11.333333
+    },
+    {
+      "type": "P",
+      "size_bytes": 5121,
+      "timestamp": 11.375
+    },
+    {
+      "type": "P",
+      "size_bytes": 6424,
+      "timestamp": 11.416667
+    },
+    {
+      "type": "P",
+      "size_bytes": 4432,
+      "timestamp": 11.458333
+    },
+    {
+      "type": "I",
+      "size_bytes": 98727,
+      "timestamp": 11.5
+    },
+    {
+      "type": "P",
+      "size_bytes": 1029,
+      "timestamp": 11.541667
+    },
+    {
+      "type": "P",
+      "size_bytes": 2678,
+      "timestamp": 11.583333
+    },
+    {
+      "type": "P",
+      "size_bytes": 2244,
+      "timestamp": 11.625
+    },
+    {
+      "type": "P",
+      "size_bytes": 1949,
+      "timestamp": 11.666667
+    },
+    {
+      "type": "P",
+      "size_bytes": 1590,
+      "timestamp": 11.708333
+    },
+    {
+      "type": "P",
+      "size_bytes": 1054,
+      "timestamp": 11.75
+    },
+    {
+      "type": "P",
+      "size_bytes": 841,
+      "timestamp": 11.791667
+    },
+    {
+      "type": "P",
+      "size_bytes": 81,
+      "timestamp": 11.833333
+    },
+    {
+      "type": "P",
+      "size_bytes": 82224,
+      "timestamp": 11.875
+    },
+    {
+      "type": "P",
+      "size_bytes": 3840,
+      "timestamp": 11.916667
+    },
+    {
+      "type": "P",
+      "size_bytes": 3489,
+      "timestamp": 11.958333
+    },
+    {
+      "type": "I",
+      "size_bytes": 116357,
+      "timestamp": 12.0
+    },
+    {
+      "type": "P",
+      "size_bytes": 2667,
+      "timestamp": 12.041667
+    },
+    {
+      "type": "P",
+      "size_bytes": 4163,
+      "timestamp": 12.083333
+    },
+    {
+      "type": "P",
+      "size_bytes": 4475,
+      "timestamp": 12.125
+    },
+    {
+      "type": "P",
+      "size_bytes": 6375,
+      "timestamp": 12.166667
+    },
+    {
+      "type": "P",
+      "size_bytes": 5632,
+      "timestamp": 12.208333
+    },
+    {
+      "type": "P",
+      "size_bytes": 7016,
+      "timestamp": 12.25
+    },
+    {
+      "type": "P",
+      "size_bytes": 5749,
+      "timestamp": 12.291667
+    },
+    {
+      "type": "P",
+      "size_bytes": 7970,
+      "timestamp": 12.333333
+    },
+    {
+      "type": "P",
+      "size_bytes": 6328,
+      "timestamp": 12.375
+    },
+    {
+      "type": "P",
+      "size_bytes": 8076,
+      "timestamp": 12.416667
+    },
+    {
+      "type": "P",
+      "size_bytes": 6638,
+      "timestamp": 12.458333
+    },
+    {
+      "type": "I",
+      "size_bytes": 107533,
+      "timestamp": 12.5
+    },
+    {
+      "type": "P",
+      "size_bytes": 2859,
+      "timestamp": 12.541667
+    },
+    {
+      "type": "P",
+      "size_bytes": 5049,
+      "timestamp": 12.583333
+    },
+    {
+      "type": "P",
+      "size_bytes": 5359,
+      "timestamp": 12.625
+    },
+    {
+      "type": "P",
+      "size_bytes": 6952,
+      "timestamp": 12.666667
+    },
+    {
+      "type": "P",
+      "size_bytes": 6238,
+      "timestamp": 12.708333
+    },
+    {
+      "type": "P",
+      "size_bytes": 7331,
+      "timestamp": 12.75
+    },
+    {
+      "type": "P",
+      "size_bytes": 6257,
+      "timestamp": 12.791667
+    },
+    {
+      "type": "P",
+      "size_bytes": 8161,
+      "timestamp": 12.833333
+    },
+    {
+      "type": "P",
+      "size_bytes": 6369,
+      "timestamp": 12.875
+    },
+    {
+      "type": "P",
+      "size_bytes": 8270,
+      "timestamp": 12.916667
+    },
+    {
+      "type": "P",
+      "size_bytes": 4184,
+      "timestamp": 12.958333
+    },
+    {
+      "type": "I",
+      "size_bytes": 116114,
+      "timestamp": 13.0
+    },
+    {
+      "type": "P",
+      "size_bytes": 2735,
+      "timestamp": 13.041667
+    },
+    {
+      "type": "P",
+      "size_bytes": 4050,
+      "timestamp": 13.083333
+    },
+    {
+      "type": "P",
+      "size_bytes": 4532,
+      "timestamp": 13.125
+    },
+    {
+      "type": "P",
+      "size_bytes": 6526,
+      "timestamp": 13.166667
+    },
+    {
+      "type": "P",
+      "size_bytes": 5867,
+      "timestamp": 13.208333
+    },
+    {
+      "type": "P",
+      "size_bytes": 6550,
+      "timestamp": 13.25
+    },
+    {
+      "type": "P",
+      "size_bytes": 5910,
+      "timestamp": 13.291667
+    },
+    {
+      "type": "P",
+      "size_bytes": 8116,
+      "timestamp": 13.333333
+    },
+    {
+      "type": "P",
+      "size_bytes": 6499,
+      "timestamp": 13.375
+    },
+    {
+      "type": "P",
+      "size_bytes": 7952,
+      "timestamp": 13.416667
+    },
+    {
+      "type": "P",
+      "size_bytes": 6867,
+      "timestamp": 13.458333
+    },
+    {
+      "type": "I",
+      "size_bytes": 107030,
+      "timestamp": 13.5
+    },
+    {
+      "type": "P",
+      "size_bytes": 3197,
+      "timestamp": 13.541667
+    },
+    {
+      "type": "P",
+      "size_bytes": 5434,
+      "timestamp": 13.583333
+    },
+    {
+      "type": "P",
+      "size_bytes": 5345,
+      "timestamp": 13.625
+    },
+    {
+      "type": "P",
+      "size_bytes": 7399,
+      "timestamp": 13.666667
+    },
+    {
+      "type": "P",
+      "size_bytes": 6576,
+      "timestamp": 13.708333
+    },
+    {
+      "type": "P",
+      "size_bytes": 7763,
+      "timestamp": 13.75
+    },
+    {
+      "type": "P",
+      "size_bytes": 6372,
+      "timestamp": 13.791667
+    },
+    {
+      "type": "P",
+      "size_bytes": 8128,
+      "timestamp": 13.833333
+    },
+    {
+      "type": "P",
+      "size_bytes": 6467,
+      "timestamp": 13.875
+    },
+    {
+      "type": "P",
+      "size_bytes": 8312,
+      "timestamp": 13.916667
+    },
+    {
+      "type": "P",
+      "size_bytes": 4685,
+      "timestamp": 13.958333
+    },
+    {
+      "type": "I",
+      "size_bytes": 116299,
+      "timestamp": 14.0
+    },
+    {
+      "type": "P",
+      "size_bytes": 2789,
+      "timestamp": 14.041667
+    },
+    {
+      "type": "P",
+      "size_bytes": 4219,
+      "timestamp": 14.083333
+    },
+    {
+      "type": "P",
+      "size_bytes": 4564,
+      "timestamp": 14.125
+    },
+    {
+      "type": "P",
+      "size_bytes": 6114,
+      "timestamp": 14.166667
+    },
+    {
+      "type": "P",
+      "size_bytes": 5561,
+      "timestamp": 14.208333
+    },
+    {
+      "type": "P",
+      "size_bytes": 6787,
+      "timestamp": 14.25
+    },
+    {
+      "type": "P",
+      "size_bytes": 6007,
+      "timestamp": 14.291667
+    },
+    {
+      "type": "P",
+      "size_bytes": 7792,
+      "timestamp": 14.333333
+    },
+    {
+      "type": "P",
+      "size_bytes": 6460,
+      "timestamp": 14.375
+    },
+    {
+      "type": "P",
+      "size_bytes": 8438,
+      "timestamp": 14.416667
+    },
+    {
+      "type": "P",
+      "size_bytes": 6685,
+      "timestamp": 14.458333
+    },
+    {
+      "type": "I",
+      "size_bytes": 106868,
+      "timestamp": 14.5
+    },
+    {
+      "type": "P",
+      "size_bytes": 3133,
+      "timestamp": 14.541667
+    },
+    {
+      "type": "P",
+      "size_bytes": 5555,
+      "timestamp": 14.583333
+    },
+    {
+      "type": "P",
+      "size_bytes": 5143,
+      "timestamp": 14.625
+    },
+    {
+      "type": "P",
+      "size_bytes": 7452,
+      "timestamp": 14.666667
+    },
+    {
+      "type": "P",
+      "size_bytes": 5891,
+      "timestamp": 14.708333
+    },
+    {
+      "type": "P",
+      "size_bytes": 7701,
+      "timestamp": 14.75
+    },
+    {
+      "type": "P",
+      "size_bytes": 6140,
+      "timestamp": 14.791667
+    },
+    {
+      "type": "P",
+      "size_bytes": 8108,
+      "timestamp": 14.833333
+    },
+    {
+      "type": "P",
+      "size_bytes": 6835,
+      "timestamp": 14.875
+    },
+    {
+      "type": "P",
+      "size_bytes": 8059,
+      "timestamp": 14.916667
+    },
+    {
+      "type": "P",
+      "size_bytes": 4483,
+      "timestamp": 14.958333
+    },
+    {
+      "type": "I",
+      "size_bytes": 116000,
+      "timestamp": 15.0
+    },
+    {
+      "type": "P",
+      "size_bytes": 2950,
+      "timestamp": 15.041667
+    },
+    {
+      "type": "P",
+      "size_bytes": 4612,
+      "timestamp": 15.083333
+    },
+    {
+      "type": "P",
+      "size_bytes": 4952,
+      "timestamp": 15.125
+    },
+    {
+      "type": "P",
+      "size_bytes": 6924,
+      "timestamp": 15.166667
+    },
+    {
+      "type": "P",
+      "size_bytes": 5823,
+      "timestamp": 15.208333
+    },
+    {
+      "type": "P",
+      "size_bytes": 7184,
+      "timestamp": 15.25
+    },
+    {
+      "type": "P",
+      "size_bytes": 6310,
+      "timestamp": 15.291667
+    },
+    {
+      "type": "P",
+      "size_bytes": 7470,
+      "timestamp": 15.333333
+    },
+    {
+      "type": "P",
+      "size_bytes": 6169,
+      "timestamp": 15.375
+    },
+    {
+      "type": "P",
+      "size_bytes": 6936,
+      "timestamp": 15.416667
+    },
+    {
+      "type": "P",
+      "size_bytes": 5782,
+      "timestamp": 15.458333
+    },
+    {
+      "type": "I",
+      "size_bytes": 95639,
+      "timestamp": 15.5
+    },
+    {
+      "type": "P",
+      "size_bytes": 2723,
+      "timestamp": 15.541667
+    },
+    {
+      "type": "P",
+      "size_bytes": 3867,
+      "timestamp": 15.583333
+    },
+    {
+      "type": "P",
+      "size_bytes": 3088,
+      "timestamp": 15.625
+    },
+    {
+      "type": "P",
+      "size_bytes": 3043,
+      "timestamp": 15.666667
+    },
+    {
+      "type": "P",
+      "size_bytes": 1876,
+      "timestamp": 15.708333
+    },
+    {
+      "type": "P",
+      "size_bytes": 26452,
+      "timestamp": 15.75
+    },
+    {
+      "type": "P",
+      "size_bytes": 602,
+      "timestamp": 15.791667
+    },
+    {
+      "type": "P",
+      "size_bytes": 418,
+      "timestamp": 15.833333
+    },
+    {
+      "type": "P",
+      "size_bytes": 443,
+      "timestamp": 15.875
+    },
+    {
+      "type": "P",
+      "size_bytes": 493,
+      "timestamp": 15.916667
+    },
+    {
+      "type": "P",
+      "size_bytes": 369,
+      "timestamp": 15.958333
+    },
+    {
+      "type": "I",
+      "size_bytes": 33017,
+      "timestamp": 16.0
+    },
+    {
+      "type": "P",
+      "size_bytes": 908,
+      "timestamp": 16.041667
+    },
+    {
+      "type": "P",
+      "size_bytes": 2239,
+      "timestamp": 16.083333
+    },
+    {
+      "type": "P",
+      "size_bytes": 2223,
+      "timestamp": 16.125
+    },
+    {
+      "type": "P",
+      "size_bytes": 2201,
+      "timestamp": 16.166667
+    },
+    {
+      "type": "P",
+      "size_bytes": 1920,
+      "timestamp": 16.208333
+    },
+    {
+      "type": "P",
+      "size_bytes": 2193,
+      "timestamp": 16.25
+    },
+    {
+      "type": "P",
+      "size_bytes": 2505,
+      "timestamp": 16.291667
+    },
+    {
+      "type": "P",
+      "size_bytes": 2753,
+      "timestamp": 16.333333
+    },
+    {
+      "type": "P",
+      "size_bytes": 4774,
+      "timestamp": 16.375
+    },
+    {
+      "type": "P",
+      "size_bytes": 4551,
+      "timestamp": 16.416667
+    },
+    {
+      "type": "P",
+      "size_bytes": 3464,
+      "timestamp": 16.458333
+    },
+    {
+      "type": "I",
+      "size_bytes": 36153,
+      "timestamp": 16.5
+    },
+    {
+      "type": "P",
+      "size_bytes": 1354,
+      "timestamp": 16.541667
+    },
+    {
+      "type": "P",
+      "size_bytes": 1355,
+      "timestamp": 16.583333
+    },
+    {
+      "type": "P",
+      "size_bytes": 1272,
+      "timestamp": 16.625
+    },
+    {
+      "type": "P",
+      "size_bytes": 1019,
+      "timestamp": 16.666667
+    },
+    {
+      "type": "P",
+      "size_bytes": 1076,
+      "timestamp": 16.708333
+    },
+    {
+      "type": "P",
+      "size_bytes": 1180,
+      "timestamp": 16.75
+    },
+    {
+      "type": "P",
+      "size_bytes": 1459,
+      "timestamp": 16.791667
+    },
+    {
+      "type": "P",
+      "size_bytes": 1476,
+      "timestamp": 16.833333
+    },
+    {
+      "type": "P",
+      "size_bytes": 1401,
+      "timestamp": 16.875
+    },
+    {
+      "type": "P",
+      "size_bytes": 1483,
+      "timestamp": 16.916667
+    },
+    {
+      "type": "P",
+      "size_bytes": 1185,
+      "timestamp": 16.958333
+    },
+    {
+      "type": "I",
+      "size_bytes": 38207,
+      "timestamp": 17.0
+    },
+    {
+      "type": "P",
+      "size_bytes": 584,
+      "timestamp": 17.041667
+    },
+    {
+      "type": "P",
+      "size_bytes": 703,
+      "timestamp": 17.083333
+    },
+    {
+      "type": "P",
+      "size_bytes": 664,
+      "timestamp": 17.125
+    },
+    {
+      "type": "P",
+      "size_bytes": 674,
+      "timestamp": 17.166667
+    },
+    {
+      "type": "P",
+      "size_bytes": 724,
+      "timestamp": 17.208333
+    },
+    {
+      "type": "P",
+      "size_bytes": 596,
+      "timestamp": 17.25
+    },
+    {
+      "type": "P",
+      "size_bytes": 2227,
+      "timestamp": 17.291667
+    },
+    {
+      "type": "P",
+      "size_bytes": 3918,
+      "timestamp": 17.333333
+    },
+    {
+      "type": "P",
+      "size_bytes": 3162,
+      "timestamp": 17.375
+    },
+    {
+      "type": "P",
+      "size_bytes": 1486,
+      "timestamp": 17.416667
+    },
+    {
+      "type": "P",
+      "size_bytes": 2048,
+      "timestamp": 17.458333
+    },
+    {
+      "type": "I",
+      "size_bytes": 33339,
+      "timestamp": 17.5
+    },
+    {
+      "type": "P",
+      "size_bytes": 3326,
+      "timestamp": 17.541667
+    },
+    {
+      "type": "P",
+      "size_bytes": 3983,
+      "timestamp": 17.583333
+    },
+    {
+      "type": "P",
+      "size_bytes": 3589,
+      "timestamp": 17.625
+    },
+    {
+      "type": "P",
+      "size_bytes": 2379,
+      "timestamp": 17.666667
+    },
+    {
+      "type": "P",
+      "size_bytes": 2779,
+      "timestamp": 17.708333
+    },
+    {
+      "type": "P",
+      "size_bytes": 2478,
+      "timestamp": 17.75
+    },
+    {
+      "type": "P",
+      "size_bytes": 1805,
+      "timestamp": 17.791667
+    },
+    {
+      "type": "P",
+      "size_bytes": 1492,
+      "timestamp": 17.833333
+    },
+    {
+      "type": "P",
+      "size_bytes": 1510,
+      "timestamp": 17.875
+    },
+    {
+      "type": "P",
+      "size_bytes": 1719,
+      "timestamp": 17.916667
+    },
+    {
+      "type": "P",
+      "size_bytes": 2224,
+      "timestamp": 17.958333
+    },
+    {
+      "type": "I",
+      "size_bytes": 29832,
+      "timestamp": 18.0
+    },
+    {
+      "type": "P",
+      "size_bytes": 4905,
+      "timestamp": 18.041667
+    },
+    {
+      "type": "P",
+      "size_bytes": 4813,
+      "timestamp": 18.083333
+    },
+    {
+      "type": "P",
+      "size_bytes": 5324,
+      "timestamp": 18.125
+    },
+    {
+      "type": "P",
+      "size_bytes": 1934,
+      "timestamp": 18.166667
+    },
+    {
+      "type": "P",
+      "size_bytes": 1756,
+      "timestamp": 18.208333
+    },
+    {
+      "type": "P",
+      "size_bytes": 1500,
+      "timestamp": 18.25
+    },
+    {
+      "type": "P",
+      "size_bytes": 1373,
+      "timestamp": 18.291667
+    },
+    {
+      "type": "P",
+      "size_bytes": 1117,
+      "timestamp": 18.333333
+    },
+    {
+      "type": "P",
+      "size_bytes": 1027,
+      "timestamp": 18.375
+    },
+    {
+      "type": "P",
+      "size_bytes": 962,
+      "timestamp": 18.416667
+    },
+    {
+      "type": "P",
+      "size_bytes": 1318,
+      "timestamp": 18.458333
+    },
+    {
+      "type": "I",
+      "size_bytes": 35388,
+      "timestamp": 18.5
+    },
+    {
+      "type": "P",
+      "size_bytes": 1318,
+      "timestamp": 18.541667
+    },
+    {
+      "type": "P",
+      "size_bytes": 1305,
+      "timestamp": 18.583333
+    },
+    {
+      "type": "P",
+      "size_bytes": 1661,
+      "timestamp": 18.625
+    },
+    {
+      "type": "P",
+      "size_bytes": 1265,
+      "timestamp": 18.666667
+    },
+    {
+      "type": "P",
+      "size_bytes": 905,
+      "timestamp": 18.708333
+    },
+    {
+      "type": "P",
+      "size_bytes": 912,
+      "timestamp": 18.75
+    },
+    {
+      "type": "P",
+      "size_bytes": 1012,
+      "timestamp": 18.791667
+    },
+    {
+      "type": "P",
+      "size_bytes": 872,
+      "timestamp": 18.833333
+    },
+    {
+      "type": "P",
+      "size_bytes": 1071,
+      "timestamp": 18.875
+    },
+    {
+      "type": "P",
+      "size_bytes": 1091,
+      "timestamp": 18.916667
+    },
+    {
+      "type": "P",
+      "size_bytes": 872,
+      "timestamp": 18.958333
+    },
+    {
+      "type": "I",
+      "size_bytes": 36299,
+      "timestamp": 19.0
+    },
+    {
+      "type": "P",
+      "size_bytes": 980,
+      "timestamp": 19.041667
+    },
+    {
+      "type": "P",
+      "size_bytes": 766,
+      "timestamp": 19.083333
+    },
+    {
+      "type": "P",
+      "size_bytes": 386,
+      "timestamp": 19.125
+    },
+    {
+      "type": "P",
+      "size_bytes": 522,
+      "timestamp": 19.166667
+    },
+    {
+      "type": "P",
+      "size_bytes": 521,
+      "timestamp": 19.208333
+    },
+    {
+      "type": "P",
+      "size_bytes": 728,
+      "timestamp": 19.25
+    },
+    {
+      "type": "P",
+      "size_bytes": 642,
+      "timestamp": 19.291667
+    },
+    {
+      "type": "P",
+      "size_bytes": 831,
+      "timestamp": 19.333333
+    },
+    {
+      "type": "P",
+      "size_bytes": 701,
+      "timestamp": 19.375
+    },
+    {
+      "type": "P",
+      "size_bytes": 643,
+      "timestamp": 19.416667
+    },
+    {
+      "type": "P",
+      "size_bytes": 496,
+      "timestamp": 19.458333
+    },
+    {
+      "type": "I",
+      "size_bytes": 36381,
+      "timestamp": 19.5
+    },
+    {
+      "type": "P",
+      "size_bytes": 1053,
+      "timestamp": 19.541667
+    },
+    {
+      "type": "P",
+      "size_bytes": 473,
+      "timestamp": 19.583333
+    },
+    {
+      "type": "P",
+      "size_bytes": 615,
+      "timestamp": 19.625
+    },
+    {
+      "type": "P",
+      "size_bytes": 718,
+      "timestamp": 19.666667
+    },
+    {
+      "type": "P",
+      "size_bytes": 810,
+      "timestamp": 19.708333
+    },
+    {
+      "type": "P",
+      "size_bytes": 730,
+      "timestamp": 19.75
+    },
+    {
+      "type": "P",
+      "size_bytes": 695,
+      "timestamp": 19.791667
+    },
+    {
+      "type": "P",
+      "size_bytes": 2043,
+      "timestamp": 19.833333
+    },
+    {
+      "type": "P",
+      "size_bytes": 3254,
+      "timestamp": 19.875
+    },
+    {
+      "type": "P",
+      "size_bytes": 4601,
+      "timestamp": 19.916667
+    },
+    {
+      "type": "P",
+      "size_bytes": 3569,
+      "timestamp": 19.958333
+    },
+    {
+      "type": "I",
+      "size_bytes": 19962,
+      "timestamp": 20.0
+    }
+  ]
+}
